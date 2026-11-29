@@ -1,4 +1,4 @@
-import { Heart } from "lucide-react";
+import { Gem } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -28,11 +28,11 @@ export const Navbar = () => {
         <div className="flex items-center gap-2">
           <Link
             className={cn(buttonVariants({ size: "sm" }), "relative")}
-            href="https://github.com/sponsors/akash3444"
+            href="https://pro.calmui.dev"
             rel="noopener"
             target="_blank"
           >
-            <Heart className="size-3.5 fill-current" /> Sponsor Me
+            <Gem className="size-3.5" /> Get Pro
           </Link>
           <GithubStarButton size="icon-sm" />
           <ThemeToggle size="icon-sm" />
