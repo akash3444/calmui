@@ -111,7 +111,7 @@ export default function RootLayout({
         <DatabuddyProvider
           autocapture={{ interactions: false, outgoingLinks: true }}
           clientId={process.env.NEXT_PUBLIC_DATABUDDY_CLIENT_ID}
-          replay={{ maskText: false }}
+          replay={{ maskText: false, recordIframes: true }}
           skipPaths={["/blocks/*/preview"]}
         />
       </body>
