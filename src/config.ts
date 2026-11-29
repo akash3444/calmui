@@ -7,6 +7,6 @@ export const config = {
       : "localhost:3000",
   social: {
     github: "https://github.com/akash3444/shadcn-ui-blocks",
-    twitter: "https://twitter.com/shadcnui_blocks",
+    twitter: "https://x.com/calm_ui",
   },
 };
