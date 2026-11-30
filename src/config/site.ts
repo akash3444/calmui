@@ -7,3 +7,8 @@ export const siteConfig = {
 } as const;
 
 export const registryUrl = (name: string) => `${siteConfig.url}/r/${name}.json`;
+
+export const registryNamespace = "@calmui";
+
+export const registryItemAlias = (name: string) =>
+  `${registryNamespace}/${name}`;

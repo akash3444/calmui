@@ -14,13 +14,13 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { registryItemAlias } from "@/config/site";
 import {
   type PackageManager,
   packageManagers,
 } from "@/description/package-managers";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { capture } from "@/lib/analytics";
-import { absoluteUrl } from "@/lib/utils";
 import { usePackageManager } from "@/providers/package-manager-provider";
 
 export const BlockInstallCommandCopyButton = ({ block }: { block: string }) => {
@@ -29,10 +29,10 @@ export const BlockInstallCommandCopyButton = ({ block }: { block: string }) => {
     usePackageManager();
 
   const pm = packageManagers[selectedPackageManager];
+  const registryItem = registryItemAlias(block);
 
   const copyInstallCommand = () => {
-    const blockUrl = absoluteUrl(`/r/${block}.json`);
-    copyToClipboard(pm.command(blockUrl));
+    copyToClipboard(pm.command(registryItem));
     capture("block:install_command_copied", {
       block_id: block,
       package_manager: selectedPackageManager,
@@ -59,7 +59,7 @@ export const BlockInstallCommandCopyButton = ({ block }: { block: string }) => {
         )}
 
         <span className="ms-0.5 hidden font-normal md:inline">
-          {pm.displayCommand(block)}
+          {pm.displayCommand(registryItem)}
         </span>
         <span className="inline font-normal md:hidden">Copy</span>
       </Button>

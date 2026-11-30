@@ -7,6 +7,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { registryItemAlias } from "@/config/site";
 import { getFileContent } from "@/lib/file";
 import { TooltipProvider as RegistryTooltipProvider } from "@/registry/ui/tooltip";
 import { CopyToClipboardButton } from "./copy-to-clipboard-button";
@@ -37,7 +38,7 @@ const ComponentBlock: FC<BlockProps> = async ({
 }) => {
   const src = `src/components/customized/${type}/${name}.tsx`;
   const code = await getFileContent(src);
-  const registryItem = `@shadcnui-blocks/${name}`;
+  const registryItem = registryItemAlias(name);
 
   // Dynamically import the component from its path
   const DynamicComponent = dynamic(() =>
