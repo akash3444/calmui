@@ -1,7 +1,23 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
-export const constructMetadata = (metadata: Metadata): Metadata => {
+const defaultOgImages = [
+  {
+    url: "/images/og-image.png",
+    height: 630,
+    width: 1200,
+    alt: siteConfig.title,
+  },
+];
+
+interface ConstructMetadataOptions {
+  hasRouteOgImage?: boolean;
+}
+
+export const constructMetadata = (
+  metadata: Metadata,
+  { hasRouteOgImage = false }: ConstructMetadataOptions = {}
+): Metadata => {
   return {
     ...metadata,
     openGraph: {
@@ -9,14 +25,7 @@ export const constructMetadata = (metadata: Metadata): Metadata => {
       description: metadata.description!,
       siteName: siteConfig.name,
       type: "website",
-      images: [
-        {
-          url: "/images/og-image.png",
-          height: 630,
-          width: 1200,
-          alt: siteConfig.title,
-        },
-      ],
+      ...(hasRouteOgImage ? {} : { images: defaultOgImages }),
       locale: "en_US",
       ...metadata.openGraph,
     },

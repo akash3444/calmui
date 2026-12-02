@@ -64,6 +64,14 @@ const nextConfig = {
   },
   outputFileTracingIncludes: {
     "/blocks/*": ["./src/**/*.{js,ts,tsx}"],
+    "/blocks/categories/*/opengraph-image": [
+      "./src/assets/og/*",
+      "./src/assets/fonts/*",
+    ],
+    "/components/*/opengraph-image": [
+      "./src/assets/og/*",
+      "./src/assets/fonts/*",
+    ],
   },
   outputFileTracingExcludes: {
     "*": [

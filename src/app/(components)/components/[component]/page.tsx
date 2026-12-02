@@ -4,7 +4,6 @@ import { DescriptionText, MainHeading } from "@/components/typography";
 import { componentsMap } from "@/description/app-sidebar";
 import { customizedComponents } from "@/description/customized-components";
 import { constructMetadata } from "@/lib/metadata";
-import { generateOgImageUrl } from "@/lib/og";
 import { absoluteUrl, cn } from "@/lib/utils";
 
 export const dynamicParams = false;
@@ -37,26 +36,16 @@ export const generateMetadata = async (props: {
   const title = `${patternCount} for the shadcn/ui ${details.title} component`;
   const description = `Browse ${patternCount} built on the shadcn/ui ${details.title} component. Preview each pattern and copy the code into your project.`;
 
-  return constructMetadata({
-    title,
-    description,
-    openGraph: {
-      images: [
-        {
-          url: generateOgImageUrl({
-            title,
-            type: "Component",
-          }),
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
+  return constructMetadata(
+    {
+      title,
+      description,
+      alternates: {
+        canonical: absoluteUrl(`/components/${params.component}`),
+      },
     },
-    alternates: {
-      canonical: absoluteUrl(`/components/${params.component}`),
-    },
-  });
+    { hasRouteOgImage: true }
+  );
 };
 
 const CustomizedComponentPage = async (props: {

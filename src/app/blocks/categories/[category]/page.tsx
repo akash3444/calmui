@@ -9,7 +9,6 @@ import Footer from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { blocks, type RegistryBlock } from "@/config/registry";
 import { constructMetadata } from "@/lib/metadata";
-import { generateOgImageUrl } from "@/lib/og";
 import { absoluteUrl } from "@/lib/utils";
 
 export const dynamicParams = false;
@@ -28,11 +27,14 @@ export const generateMetadata = async (props: {
   const { category } = params;
 
   if (category === "all") {
-    return constructMetadata({
-      title: "All shadcn/ui blocks",
-      description: `Browse all ${blocks.length} ready-to-use blocks built with shadcn/ui. Preview each design and copy the code for your project.`,
-      alternates: { canonical: absoluteUrl("/blocks/categories/all") },
-    });
+    return constructMetadata(
+      {
+        title: "All shadcn/ui blocks",
+        description: `Browse all ${blocks.length} ready-to-use blocks built with shadcn/ui. Preview each design and copy the code for your project.`,
+        alternates: { canonical: absoluteUrl("/blocks/categories/all") },
+      },
+      { hasRouteOgImage: true }
+    );
   }
 
   const categoryDetails = blockCategories.find(
@@ -44,32 +46,21 @@ export const generateMetadata = async (props: {
 
   const title = `${categoryDetails.totalBlocks} ${categoryDetails.title} shadcn/ui blocks`;
   const description = `Browse ${categoryDetails.totalBlocks} ready-to-use ${categoryDetails.title} blocks built with shadcn/ui. Preview each design and copy the code for your project.`;
-  const openGraph = {
-    images: [
-      {
-        url: generateOgImageUrl({
-          title,
-          type: "Block",
-        }),
-        width: 1200,
-        height: 630,
-        alt: title,
-      },
-    ],
-  };
 
-  return constructMetadata({
-    title,
-    description,
-    openGraph,
-    twitter: {
+  return constructMetadata(
+    {
       title,
       description,
+      twitter: {
+        title,
+        description,
+      },
+      alternates: {
+        canonical: absoluteUrl(`/blocks/categories/${category}`),
+      },
     },
-    alternates: {
-      canonical: absoluteUrl(`/blocks/categories/${category}`),
-    },
-  });
+    { hasRouteOgImage: true }
+  );
 };
 
 const BlockCategoryPage = async (props: {
