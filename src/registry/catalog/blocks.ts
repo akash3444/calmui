@@ -569,7 +569,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["logoCloud"],
+    categories: ["logo-cloud"],
     preview: "components/logo-cloud",
   },
   {
@@ -586,7 +586,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["logoCloud"],
+    categories: ["logo-cloud"],
     preview: "components/logo-cloud",
   },
   {
@@ -603,7 +603,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["logoCloud"],
+    categories: ["logo-cloud"],
     preview: "components/logo-cloud",
   },
   {
@@ -620,7 +620,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["logoCloud"],
+    categories: ["logo-cloud"],
     preview: "components/logo-cloud",
   },
   {
@@ -642,7 +642,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["logoCloud"],
+    categories: ["logo-cloud"],
     preview: "components/logo-cloud",
   },
   {
@@ -664,7 +664,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["logoCloud"],
+    categories: ["logo-cloud"],
     preview: "components/logo-cloud",
   },
   {
@@ -1348,7 +1348,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["codeBlock"],
+    categories: ["code-block"],
     preview: "components/code-block",
   },
   {
@@ -1370,7 +1370,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["codeBlock"],
+    categories: ["code-block"],
     preview: "components/code-block",
   },
   {
@@ -1385,7 +1385,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["codeBlock"],
+    categories: ["code-block"],
     preview: "components/code-block",
   },
   {
@@ -1400,7 +1400,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["emptyState"],
+    categories: ["empty-state"],
     preview: "components/empty-state",
   },
   {
@@ -1415,7 +1415,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["emptyState"],
+    categories: ["empty-state"],
     preview: "components/empty-state",
   },
   {
@@ -1430,7 +1430,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["emptyState"],
+    categories: ["empty-state"],
     preview: "components/empty-state",
   },
   {
@@ -1449,7 +1449,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["emptyState"],
+    categories: ["empty-state"],
     preview: "components/empty-state",
   },
   {
@@ -1469,7 +1469,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["inviteMember"],
+    categories: ["invite-member"],
     preview: "components/invite-member",
     layout: "full-height",
   },
@@ -1491,7 +1491,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["inviteMember"],
+    categories: ["invite-member"],
     preview: "components/invite-member",
     layout: "full-height",
   },
@@ -1506,7 +1506,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["keyboardShortcuts"],
+    categories: ["keyboard-shortcuts"],
     preview: "components/keyboard-shortcuts",
   },
   {
@@ -1521,7 +1521,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["keyboardShortcuts"],
+    categories: ["keyboard-shortcuts"],
     preview: "components/keyboard-shortcuts",
   },
   {
@@ -1535,7 +1535,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["keyboardShortcuts"],
+    categories: ["keyboard-shortcuts"],
     preview: "components/keyboard-shortcuts",
   },
   {
@@ -1549,7 +1549,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["keyboardShortcuts"],
+    categories: ["keyboard-shortcuts"],
     preview: "components/keyboard-shortcuts",
   },
   {
@@ -1609,7 +1609,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["orderConfirmation"],
+    categories: ["order-confirmation"],
     preview: "components/order-confirmation",
   },
   {
@@ -1624,7 +1624,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["orderConfirmation"],
+    categories: ["order-confirmation"],
     preview: "components/order-confirmation",
   },
   {
@@ -1709,7 +1709,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["setupGuide"],
+    categories: ["setup-guide"],
     preview: "components/setup-guide",
   },
   {
@@ -1722,7 +1722,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["setupGuide"],
+    categories: ["setup-guide"],
     preview: "components/setup-guide",
   },
   {
@@ -1735,7 +1735,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["setupGuide"],
+    categories: ["setup-guide"],
     preview: "components/setup-guide",
   },
   {
@@ -2078,7 +2078,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["logoCloud"],
+    categories: ["logo-cloud"],
     preview: "components/logo-cloud",
   },
   {
@@ -2099,7 +2099,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["logoCloud"],
+    categories: ["logo-cloud"],
     preview: "components/logo-cloud",
   },
   {
@@ -2116,7 +2116,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["logoCloud"],
+    categories: ["logo-cloud"],
     preview: "components/logo-cloud",
   },
   {
@@ -2137,7 +2137,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["logoCloud"],
+    categories: ["logo-cloud"],
     preview: "components/logo-cloud",
   },
   {
@@ -2154,7 +2154,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["logoCloud"],
+    categories: ["logo-cloud"],
     preview: "components/logo-cloud",
   },
   {
@@ -2179,7 +2179,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["logoCloud"],
+    categories: ["logo-cloud"],
     preview: "components/logo-cloud",
   },
   {
@@ -2643,7 +2643,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["notFound"],
+    categories: ["not-found"],
     preview: "components/not-found",
   },
   {
@@ -2659,7 +2659,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["notFound"],
+    categories: ["not-found"],
     preview: "components/not-found",
   },
   {
@@ -2674,7 +2674,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["notFound"],
+    categories: ["not-found"],
     preview: "components/not-found",
   },
   {
@@ -2689,7 +2689,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["notFound"],
+    categories: ["not-found"],
     preview: "components/not-found",
   },
   {
@@ -2704,7 +2704,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["notFound"],
+    categories: ["not-found"],
     preview: "components/not-found",
   },
   {
@@ -2719,7 +2719,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["notFound"],
+    categories: ["not-found"],
     preview: "components/not-found",
   },
   {
@@ -2812,7 +2812,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["notFound"],
+    categories: ["not-found"],
     preview: "components/not-found",
   },
   {
@@ -2826,7 +2826,7 @@ export const blocks = [
         type: "registry:component",
       },
     ],
-    categories: ["notFound"],
+    categories: ["not-found"],
     preview: "components/not-found",
   },
   {

@@ -1,7 +1,28 @@
+// Category URLs moved from camelCase registry keys to kebab-case slugs.
+// Keep the old URLs resolving for existing links and search results.
+const legacyCamelCaseCategories = [
+  "codeBlock",
+  "emptyState",
+  "inviteMember",
+  "keyboardShortcuts",
+  "logoCloud",
+  "notFound",
+  "orderConfirmation",
+  "setupGuide",
+];
+
+const toKebabCase = (name) =>
+  name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   redirects() {
     return [
+      ...legacyCamelCaseCategories.map((name) => ({
+        source: `/blocks/categories/${name}`,
+        destination: `/blocks/categories/${toKebabCase(name)}`,
+        permanent: true,
+      })),
       {
         source: "/:path*",
         destination: "https://calmui.dev/:path*",

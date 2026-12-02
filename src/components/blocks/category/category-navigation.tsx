@@ -1,7 +1,6 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { blockCategories } from "@/blocks";
-import { categories } from "@/config/registry";
 
 const CategoryNavigation = ({ category }: { category: string }) => {
   if (category === "all") return null;
@@ -16,11 +15,11 @@ const CategoryNavigation = ({ category }: { category: string }) => {
       ? blockCategories[currentIndex + 1]
       : null;
 
-  const getCategoryTitle = (name: string) =>
-    categories[name as keyof typeof categories]?.title ?? name;
-
   return (
-    <nav aria-label="Category navigation" className="mx-auto mt-12 max-w-(--breakpoint-2xl) px-6">
+    <nav
+      aria-label="Category navigation"
+      className="mx-auto mt-12 max-w-(--breakpoint-2xl) px-6"
+    >
       <div className="flex overflow-hidden rounded-xl border border-border/70 bg-muted/40 shadow-xs/1">
         {prevCategory ? (
           <Link
@@ -32,7 +31,7 @@ const CategoryNavigation = ({ category }: { category: string }) => {
               <span className="text-muted-foreground text-xs">Previous</span>
               <span className="flex items-center gap-2.5">
                 <span className="font-medium text-foreground text-sm capitalize">
-                  {getCategoryTitle(prevCategory.name)}
+                  {prevCategory.title}
                 </span>
                 <span className="text-muted-foreground text-xs">•</span>
                 <span className="mt-0.5 text-muted-foreground text-xs">
@@ -60,7 +59,7 @@ const CategoryNavigation = ({ category }: { category: string }) => {
                 </span>
                 <span className="text-muted-foreground text-xs">•</span>
                 <span className="font-medium text-foreground text-sm capitalize">
-                  {getCategoryTitle(nextCategory.name)}
+                  {nextCategory.title}
                 </span>
               </span>
             </span>

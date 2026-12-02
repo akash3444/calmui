@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 export const registryFileSchema = z
   .object({
     path: z.string().min(1),
@@ -22,7 +24,12 @@ export const registryItemSchema = z
 
 export const categorySchema = z.object({
   key: z.string().min(1),
-  name: z.string().min(1),
+  name: z
+    .string()
+    .regex(
+      KEBAB_CASE,
+      "Category names are used in URLs and must be kebab-case"
+    ),
   title: z.string().min(1),
   blockOrder: z.number().int().nonnegative().optional(),
 });

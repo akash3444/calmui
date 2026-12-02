@@ -32,19 +32,19 @@ export const categories = {
     "title": "Changelog"
   },
   "codeBlock": {
-    "name": "codeBlock",
+    "name": "code-block",
     "title": "Code Block"
   },
   "emptyState": {
-    "name": "emptyState",
+    "name": "empty-state",
     "title": "Empty State"
   },
   "inviteMember": {
-    "name": "inviteMember",
+    "name": "invite-member",
     "title": "Invite Member"
   },
   "keyboardShortcuts": {
-    "name": "keyboardShortcuts",
+    "name": "keyboard-shortcuts",
     "title": "Keyboard Shortcuts"
   },
   "members": {
@@ -52,7 +52,7 @@ export const categories = {
     "title": "Members"
   },
   "orderConfirmation": {
-    "name": "orderConfirmation",
+    "name": "order-confirmation",
     "title": "Order Confirmation"
   },
   "profile": {
@@ -64,7 +64,7 @@ export const categories = {
     "title": "CTA"
   },
   "setupGuide": {
-    "name": "setupGuide",
+    "name": "setup-guide",
     "title": "Setup Guide"
   },
   "integrations": {
@@ -76,7 +76,7 @@ export const categories = {
     "title": "Verification"
   },
   "logoCloud": {
-    "name": "logoCloud",
+    "name": "logo-cloud",
     "title": "Logo Cloud"
   },
   "testimonials": {
@@ -140,7 +140,7 @@ export const categories = {
     "title": "Blog"
   },
   "notFound": {
-    "name": "notFound",
+    "name": "not-found",
     "title": "Not Found"
   }
 } as const;

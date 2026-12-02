@@ -18,7 +18,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { categories } from "@/config/registry";
 import { capture } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -32,10 +31,7 @@ const CategoryFilter = () => {
 
   const options = [
     allOption,
-    ...blockCategories.map((c) => ({
-      name: c.name,
-      title: categories[c.name as keyof typeof categories].title,
-    })),
+    ...blockCategories.map(({ name, title }) => ({ name, title })),
   ];
 
   const selected = options.find((o) => o.name === category) ?? allOption;

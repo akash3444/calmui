@@ -21,25 +21,25 @@ export const categories = [
   },
   {
     key: "codeBlock",
-    name: "codeBlock",
+    name: "code-block",
     title: "Code Block",
     blockOrder: 18,
   },
   {
     key: "emptyState",
-    name: "emptyState",
+    name: "empty-state",
     title: "Empty State",
     blockOrder: 19,
   },
   {
     key: "inviteMember",
-    name: "inviteMember",
+    name: "invite-member",
     title: "Invite Member",
     blockOrder: 20,
   },
   {
     key: "keyboardShortcuts",
-    name: "keyboardShortcuts",
+    name: "keyboard-shortcuts",
     title: "Keyboard Shortcuts",
     blockOrder: 21,
   },
@@ -51,7 +51,7 @@ export const categories = [
   },
   {
     key: "orderConfirmation",
-    name: "orderConfirmation",
+    name: "order-confirmation",
     title: "Order Confirmation",
     blockOrder: 23,
   },
@@ -69,7 +69,7 @@ export const categories = [
   },
   {
     key: "setupGuide",
-    name: "setupGuide",
+    name: "setup-guide",
     title: "Setup Guide",
     blockOrder: 25,
   },
@@ -87,7 +87,7 @@ export const categories = [
   },
   {
     key: "logoCloud",
-    name: "logoCloud",
+    name: "logo-cloud",
     title: "Logo Cloud",
     blockOrder: 12,
   },
@@ -182,7 +182,7 @@ export const categories = [
   },
   {
     key: "notFound",
-    name: "notFound",
+    name: "not-found",
     title: "Not Found",
     blockOrder: 29,
   },
