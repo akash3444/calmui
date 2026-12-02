@@ -25,7 +25,7 @@ export function Block({ block }: { block: RegistryBlock }) {
         >
           <div className="pe-1.5">
             <div className="mb-4 flex flex-col flex-wrap justify-between gap-2 md:flex-row md:items-end">
-              <div className="font-medium text-lg">{block.title}</div>
+              <h2 className="font-medium text-lg">{block.title}</h2>
               <div className="flex items-end gap-3">
                 <BlockToolbar />
                 <TabsList className="max-md:ms-auto max-md:hidden">

@@ -3,8 +3,7 @@ import { siteConfig } from "@/config/site";
 
 export const constructMetadata = (metadata: Metadata): Metadata => {
   return {
-    title: metadata.title,
-    description: metadata.description,
+    ...metadata,
     openGraph: {
       title: metadata.title!,
       description: metadata.description!,
@@ -21,12 +20,16 @@ export const constructMetadata = (metadata: Metadata): Metadata => {
       locale: "en_US",
       ...metadata.openGraph,
     },
+    twitter: {
+      card: "summary_large_image",
+      creator: "@akash_3444",
+      ...metadata.twitter,
+    },
     authors: [
       {
         name: "Akash Moradiya",
         url: "https://twitter.com/akash_3444",
       },
     ],
-    ...metadata,
   };
 };
