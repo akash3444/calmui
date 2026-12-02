@@ -61,6 +61,10 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@akash_3444",
+  },
 };
 
 export default function RootLayout({

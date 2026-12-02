@@ -14,7 +14,12 @@ const interRegular = fetch(
 
 const highlights = ["Free & open source", "Base UI", "Tailwind v4"];
 
-export async function GET() {
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const heading = searchParams.get("heading")?.slice(0, 120);
+  const type = searchParams.get("type")?.slice(0, 40);
+  const isDark = searchParams.get("mode") === "dark";
+
   const [fontMedium, fontRegular] = await Promise.all([
     interMedium,
     interRegular,
@@ -23,10 +28,12 @@ export async function GET() {
   return new ImageResponse(
     <div
       style={{
-        backgroundColor: "#ffffff",
-        backgroundImage: "linear-gradient(160deg, #ffffff 40%, #eaf5ff 100%)",
+        backgroundColor: isDark ? "#0a0a0a" : "#ffffff",
+        backgroundImage: isDark
+          ? "linear-gradient(160deg, #0a0a0a 40%, #0b2236 100%)"
+          : "linear-gradient(160deg, #ffffff 40%, #eaf5ff 100%)",
       }}
-      tw="relative flex h-full w-full flex-col justify-between p-20 text-neutral-900"
+      tw={`relative flex h-full w-full flex-col justify-between p-20 ${isDark ? "text-neutral-50" : "text-neutral-900"}`}
     >
       <div tw="flex items-center">
         <svg aria-hidden="true" height={48} viewBox="0 0 24 24" width={48}>
@@ -42,15 +49,29 @@ export async function GET() {
       </div>
 
       <div tw="flex flex-col">
-        <h1 tw="m-0 max-w-4xl text-7xl font-medium leading-[1.1] tracking-tighter">
-          Beautifully crafted shadcn/ui blocks & components
+        {type && (
+          <span
+            style={{ color: BRAND_BLUE }}
+            tw="mb-6 text-2xl font-medium uppercase tracking-widest"
+          >
+            {type}
+          </span>
+        )}
+        <h1
+          tw={`m-0 max-w-5xl font-medium leading-[1.1] tracking-tighter ${heading ? "text-6xl" : "text-7xl"}`}
+        >
+          {heading ?? "Beautifully crafted shadcn/ui blocks & components"}
         </h1>
-        <p tw="mt-6 mb-0 max-w-3xl text-3xl leading-snug text-neutral-500">
+        <p
+          tw={`mt-6 mb-0 max-w-3xl text-3xl leading-snug ${isDark ? "text-neutral-400" : "text-neutral-500"}`}
+        >
           Preview, customize, and add them to your project with the shadcn CLI.
         </p>
       </div>
 
-      <div tw="flex items-center text-2xl text-neutral-600">
+      <div
+        tw={`flex items-center text-2xl ${isDark ? "text-neutral-300" : "text-neutral-600"}`}
+      >
         {highlights.map((label) => (
           <div key={label} tw="mr-10 flex items-center">
             <div
