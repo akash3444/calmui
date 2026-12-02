@@ -12,14 +12,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  const blocksCategorySitemap: MetadataRoute.Sitemap = [
-    { name: "all" },
-    ...blockCategories,
-  ].map(({ name }) => ({
-    url: absoluteUrl(`/blocks/categories/${name}`),
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
+  const blocksCategorySitemap: MetadataRoute.Sitemap = blockCategories.map(
+    ({ name }) => ({
+      url: absoluteUrl(`/blocks/categories/${name}`),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    })
+  );
 
   return [
     {
