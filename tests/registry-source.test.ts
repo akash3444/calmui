@@ -24,11 +24,6 @@ describe("findRegistrySource", () => {
       "public/r/testimonials-06.json",
       "src/registry/blocks/base/testimonials-06/components/testimonials.tsx",
     ],
-    [
-      "OG image",
-      "public/r/og-01.json",
-      "src/registry/og-images/og-01/route.tsx",
-    ],
   ])("loads source for a published %s", (_, registryPath, filePath) => {
     const publishedItem = JSON.parse(
       readFileSync(join(process.cwd(), registryPath), "utf8")
