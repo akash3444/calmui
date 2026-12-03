@@ -24,6 +24,11 @@ const nextConfig = {
         permanent: true,
       })),
       {
+        source: "/roadmap",
+        destination: "/",
+        permanent: true,
+      },
+      {
         source: "/:path*",
         destination: "https://calmui.dev/:path*",
         has: [
