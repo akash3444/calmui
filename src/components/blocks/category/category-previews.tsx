@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, FC } from "react";
 import { cn } from "@/lib/utils";
 
 const Surface = ({ className, ...props }: ComponentProps<"div">) => (
@@ -778,3 +778,39 @@ export const VerificationPreview = () => (
     <Button className="h-5 w-full" />
   </Surface>
 );
+
+// Illustration per category. Categories missing from this map render an
+// empty panel.
+export const categoryPreviews: Record<string, FC> = {
+  authentication: LoginPreview,
+  banner: BannerPreview,
+  blog: BlogPreview,
+  carousel: CarouselPreview,
+  changelog: ChangelogPreview,
+  "code-block": CodeBlockPreview,
+  contact: ContactPreview,
+  cta: CtaPreview,
+  "empty-state": EmptyStatePreview,
+  faq: FaqPreview,
+  features: FeaturesPreview,
+  footer: FooterPreview,
+  hero: HeroPreview,
+  integrations: IntegrationsPreview,
+  "invite-member": InviteMemberPreview,
+  "keyboard-shortcuts": KeyboardShortcutsPreview,
+  login: LoginPreview,
+  "logo-cloud": LogoCloudPreview,
+  members: MembersPreview,
+  navbar: NavbarPreview,
+  "not-found": NotFoundPreview,
+  "order-confirmation": OrderConfirmationPreview,
+  pricing: PricingPreview,
+  profile: ProfilePreview,
+  "setup-guide": SetupGuidePreview,
+  signup: LoginPreview,
+  stats: StatsPreview,
+  team: TeamPreview,
+  testimonials: TestimonialsPreview,
+  timeline: TimelinePreview,
+  verification: VerificationPreview,
+};

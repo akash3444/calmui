@@ -13,7 +13,11 @@ import { capture } from "@/lib/analytics";
 import { useBlockContext } from "@/providers/block-provider";
 import { BlockInstallCommandCopyButton } from "./block-intsall-command-copy-button";
 
-const BlockToolbar = () => {
+const BlockToolbar = ({
+  showInstallCommand = true,
+}: {
+  showInstallCommand?: boolean;
+}) => {
   const { screenSize, setScreenSize, block, iframeSrc } = useBlockContext();
 
   const handleScreenSize = (name: string) => {
@@ -27,7 +31,9 @@ const BlockToolbar = () => {
 
   return (
     <div className="flex items-center gap-2">
-      <BlockInstallCommandCopyButton block={block.name} />
+      {showInstallCommand && (
+        <BlockInstallCommandCopyButton block={block.name} />
+      )}
       <Tooltip>
         <TooltipTrigger
           render={

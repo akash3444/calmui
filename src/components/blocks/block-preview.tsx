@@ -39,6 +39,18 @@ const BlockPreview = () => {
     applyTheme();
   };
 
+  // A server-rendered iframe can finish loading before React attaches onLoad
+  // biome-ignore lint/correctness/useExhaustiveDependencies: run once after hydration
+  useEffect(() => {
+    const iframeDocument = iframeRef.current?.contentDocument;
+    const loadedBeforeHydration =
+      iframeDocument?.readyState === "complete" &&
+      iframeDocument.location.href !== "about:blank";
+    if (loadedBeforeHydration) {
+      handleIframeLoad();
+    }
+  }, []);
+
   return (
     <div className="shadow-xs/2">
       <ResizablePanelGroup direction="horizontal">

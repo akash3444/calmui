@@ -1,18 +1,34 @@
 "use client";
 
 import { CodeIcon, EyeIcon } from "lucide-react";
+import Link from "next/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { RegistryBlock } from "@/config/registry";
 import { capture } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
 import { BlockProvider } from "@/providers/block-provider";
 import { BlockCodeExplorer } from "./block-code-explorer";
+import { BlockInstallCommandCopyButton } from "./block-intsall-command-copy-button";
 import BlockPreview from "./block-preview";
 import BlockToolbar from "./block-toolbar";
 
-export function Block({ block }: { block: RegistryBlock }) {
+export function Block({
+  block,
+  className,
+  showTitle = true,
+}: {
+  block: RegistryBlock;
+  className?: string;
+  showTitle?: boolean;
+}) {
   return (
     <BlockProvider key={block.name} name={block.name}>
-      <div className="mx-auto w-full max-w-(--breakpoint-2xl) py-8">
+      <div
+        className={cn(
+          "mx-auto w-full max-w-(--breakpoint-2xl) py-8",
+          className
+        )}
+      >
         <Tabs
           className="mt-6 gap-0"
           defaultValue="preview"
@@ -24,10 +40,28 @@ export function Block({ block }: { block: RegistryBlock }) {
           }
         >
           <div className="pe-1.5">
-            <div className="mb-4 flex flex-col flex-wrap justify-between gap-2 md:flex-row md:items-end">
-              <h2 className="font-medium text-lg">{block.title}</h2>
-              <div className="flex items-end gap-3">
-                <BlockToolbar />
+            <div
+              className={cn(
+                "mb-4 flex flex-col flex-wrap justify-between gap-2 md:flex-row md:items-end",
+                !showTitle && "max-md:flex-row max-md:items-center"
+              )}
+            >
+              {showTitle ? (
+                <h2 className="font-medium text-lg">
+                  <Link
+                    className="hover:underline hover:underline-offset-4"
+                    href={`/blocks/${block.name}`}
+                  >
+                    {block.title}
+                  </Link>
+                </h2>
+              ) : (
+                <BlockInstallCommandCopyButton block={block.name} />
+              )}
+              <div
+                className={cn("flex items-end gap-3", !showTitle && "ms-auto")}
+              >
+                <BlockToolbar showInstallCommand={showTitle} />
                 <TabsList className="max-md:ms-auto max-md:hidden">
                   <TabsTrigger
                     className="px-2.5 has-data-[icon=inline-start]:pl-2"

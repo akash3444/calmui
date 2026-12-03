@@ -221,6 +221,9 @@
     @apply scroll-smooth;
     scrollbar-gutter: stable;
   }
+  html:has(.block-preview-wrapper) {
+    scrollbar-gutter: auto;
+  }
   body {
     @apply bg-background text-foreground;
   }

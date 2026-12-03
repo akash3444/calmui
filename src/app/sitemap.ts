@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blockCategories, categorizedBlocks } from "@/blocks";
+import { blocks } from "@/config/registry";
 import { components } from "@/description/app-sidebar";
 import { getLastModified } from "@/lib/last-modified";
 import { absoluteUrl } from "@/lib/utils";
@@ -33,6 +34,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
+  const blocksSitemap: MetadataRoute.Sitemap = blocks.map(({ name }) => ({
+    url: absoluteUrl(`/blocks/${name}`),
+    lastModified: getLastModified(blockSourcePaths([name])),
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
   return [
     {
       url: absoluteUrl("/"),
@@ -59,5 +67,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...componentsSitemap,
     ...blocksCategorySitemap,
+    ...blocksSitemap,
   ];
 }
