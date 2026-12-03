@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categorizedBlocks } from "@/blocks";
-import { Block } from "@/components/blocks/block";
 import { BlockDetails } from "@/components/blocks/block-details";
+import { BlockPagePreview } from "@/components/blocks/block-page-preview";
 import { PreviewCard } from "@/components/blocks/category/preview-card";
 import CarbonAd from "@/components/carbon-ads";
 import Footer from "@/components/layout/footer";
@@ -155,7 +155,7 @@ const BlockPage = async (props: { params: Promise<{ block: string }> }) => {
           </p>
         </header>
 
-        <Block block={block} className="py-0" showTitle={false} />
+        <BlockPagePreview name={block.name} />
 
         <div className="pt-18">
           <BlockDetails
