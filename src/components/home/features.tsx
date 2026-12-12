@@ -5,6 +5,7 @@ import Link from "next/link";
 import { codeToTokens } from "shiki";
 import { blocks } from "@/config/registry";
 import { cn } from "@/lib/utils";
+import { ComponentShowcase } from "./component-showcase";
 import { FAQ } from "./faq";
 import { BlocksWall } from "./feature-illustrations/blocks-wall";
 import {
@@ -172,6 +173,9 @@ export async function Features() {
             </TileText>
           </article>
         </div>
+      </section>
+      <section className={cn(CONTAINER, "pb-24 sm:pb-32")}>
+        <ComponentShowcase />
       </section>
       <section className={cn(CONTAINER, "pb-24")}>
         <FAQ />
