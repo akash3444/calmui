@@ -129,6 +129,41 @@
       transform: translateX(calc(-100% - var(--gap)));
     }
   }
+  --animate-click-ring: click-ring 500ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  --animate-theme-wipe-clip: theme-wipe-clip 7s
+    cubic-bezier(0.645, 0.045, 0.355, 1) infinite alternate;
+  --animate-theme-wipe-handle: theme-wipe-handle 7s
+    cubic-bezier(0.645, 0.045, 0.355, 1) infinite alternate;
+  @keyframes click-ring {
+    from {
+      opacity: 0.6;
+      transform: scale(0.3);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.5);
+    }
+  }
+  @keyframes theme-wipe-clip {
+    0%,
+    15% {
+      clip-path: inset(0 0 0 18%);
+    }
+    85%,
+    100% {
+      clip-path: inset(0 0 0 82%);
+    }
+  }
+  @keyframes theme-wipe-handle {
+    0%,
+    15% {
+      transform: translateX(18%);
+    }
+    85%,
+    100% {
+      transform: translateX(82%);
+    }
+  }
   --animate-hero-rise: hero-rise 550ms cubic-bezier(0.19, 1, 0.22, 1) both;
   --animate-hero-scroll: hero-scroll 70s linear infinite;
   @keyframes hero-scroll {
