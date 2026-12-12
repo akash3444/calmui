@@ -1,33 +1,27 @@
 export const faqs = [
   {
-    question: "What are Shadcn UI components?",
+    question: "Is Calm UI free to use?",
     answer:
-      "Shadcn UI components are pre-designed user interface elements that can be easily integrated into your web projects. They provide a streamlined way to enhance the visual appeal and functionality of your applications.",
+      "Yes. Every block and component on this site is free and MIT licensed, so you can use them in personal and commercial projects. Keep the license notice if you copy large parts of the code.",
   },
   {
-    question: "How can I use the Shadcn UI code snippets?",
+    question: "Do the blocks come with a backend?",
     answer:
-      "You can use the Shadcn UI code snippets by previewing them on our platform, copying the provided code, and pasting it directly into your project. This allows for quick implementation without extensive coding.",
+      "No. Blocks are UI only. A login form, pricing table or dashboard gives you the layout and client-side state, and you connect it to your own auth, payments and data.",
   },
   {
-    question: "What types of components are available?",
+    question: "Will the blocks match my theme?",
     answer:
-      "Our collection includes various customized Shadcn UI components designed for flexibility and style, such as buttons, inputs, accordions, tabs, cards, etc., allowing you to create a unique look for your application.",
+      "Yes. Blocks use the shadcn/ui theme tokens, like primary, muted and border, instead of fixed colors, so they pick up your CSS variables in light and dark mode. A few status accents, such as a success green, use Tailwind colors you can swap out.",
   },
   {
-    question: "Are the blocks responsive?",
+    question: "What do I need in my project?",
     answer:
-      "Yes, all blocks are designed to be responsive, ensuring they look great on devices of all sizes. You can easily integrate them into your website without worrying about compatibility issues.",
+      "A Next.js project with Tailwind CSS v4 and shadcn/ui set up. Blocks are built on the Base UI version of shadcn/ui, not Radix. The install command adds the block and every shadcn component it uses.",
   },
   {
-    question: "Can I modify the Shadcn UI components after copying them?",
+    question: "Do the blocks work outside Next.js?",
     answer:
-      "Absolutely! Once you copy the code for any Shadcn UI component or block, you have full freedom to modify it according to your project's requirements.",
-  },
-  {
-    question:
-      "Is there any cost associated with using these components or blocks?",
-    answer:
-      "No, all the Shadcn UI components and blocks provided here are completely free to use. You can implement them in your projects without any licensing fees or restrictions.",
+      "Yes, with a small change. Some blocks import next/link or next/image. In Vite, Remix or another React setup, swap those for a plain a tag or your router's link, and an img tag.",
   },
 ];
