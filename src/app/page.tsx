@@ -13,12 +13,8 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <div className="relative">
-        <Navbar />
-        <div className="-mt-24">
-          <Hero />
-        </div>
-      </div>
+      <Navbar />
+      <Hero />
       <Features />
       <Footer />
     </>
