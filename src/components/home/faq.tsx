@@ -1,66 +1,63 @@
 "use client";
 
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { Accordion } from "@base-ui/react/accordion";
+import { ArrowRight, Plus } from "lucide-react";
 import Link from "next/link";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { faqs } from "@/description/faq";
 
 export function FAQ() {
   return (
     <div
-      className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr]"
+      className="grid grid-cols-[minmax(0,1fr)] items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
       id="homepage-faq"
     >
-      <div className="rounded-3xl bg-muted p-7 sm:p-9">
-        <MessageCircle aria-hidden="true" className="mb-8 size-9" />
-        <div className="mb-9 flex flex-col gap-3">
-          <p className="font-medium text-muted-foreground text-sm">
-            Frequently asked questions
-          </p>
-          <h2 className="max-w-[22ch] text-balance font-heading font-medium text-3xl leading-[1.15] tracking-tighter sm:text-4xl">
-            Good questions. Useful answers.
-          </h2>
-          <p className="max-w-lg text-pretty text-muted-foreground leading-relaxed">
-            Get to know the blocks before you make them your own.
-          </p>
-        </div>
-        <div className="mt-10 border-t pt-6">
-          <p className="mb-4 text-muted-foreground text-sm">
-            Want to see what you can build?
-          </p>
-          <Button nativeButton={false} render={<Link href="/blocks" />}>
-            Explore the blocks
-            <ArrowRight data-icon="inline-end" />
-          </Button>
-        </div>
+      <div className="flex flex-col gap-4 lg:sticky lg:top-24">
+        <h2 className="max-w-[14ch] text-balance font-heading font-medium text-3xl leading-[1.12] tracking-[-0.025em] sm:text-[44px]">
+          Common questions
+        </h2>
+        <p className="max-w-[48ch] text-pretty text-muted-foreground leading-relaxed">
+          What people ask before they copy a block into their own project.
+        </p>
+        <Button
+          className="mt-4 -ml-2.5 w-fit"
+          nativeButton={false}
+          render={<Link href="/blocks" />}
+          variant="ghost"
+        >
+          Explore the blocks
+          <ArrowRight data-icon="inline-end" />
+        </Button>
       </div>
-      <Accordion defaultValue={["0"]}>
+
+      <Accordion.Root className="flex flex-col gap-2" defaultValue={[0]}>
         {faqs.map((faq, index) => (
-          <AccordionItem key={faq.question} value={String(index)}>
-            <AccordionTrigger className="gap-4 py-5">
-              <span className="flex gap-4">
-                <span className="font-mono text-muted-foreground text-sm tabular-nums leading-6">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="font-medium text-base leading-6">
+          <Accordion.Item
+            className="rounded-3xl bg-muted"
+            key={faq.question}
+            value={index}
+          >
+            <Accordion.Header>
+              <Accordion.Trigger className="group flex w-full cursor-pointer items-center justify-between gap-6 rounded-3xl px-6 py-5 text-left outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 sm:px-8 sm:py-6">
+                <span className="font-medium text-base leading-6 sm:text-lg">
                   {faq.question}
                 </span>
-              </span>
-            </AccordionTrigger>
-            <AccordionContent className="pb-5 pl-8">
-              <p className="max-w-[60ch] text-pretty text-base text-muted-foreground leading-7">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-background text-muted-foreground transition-colors duration-150 group-hover:text-foreground group-data-[panel-open]:text-foreground">
+                  <Plus
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-200 ease-[cubic-bezier(0.19,1,0.22,1)] group-data-[panel-open]:rotate-45 motion-reduce:transition-none"
+                  />
+                </span>
+              </Accordion.Trigger>
+            </Accordion.Header>
+            <Accordion.Panel className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none">
+              <p className="max-w-[64ch] text-pretty px-6 pb-6 text-foreground/60 leading-7 sm:px-8 sm:pb-8 dark:text-muted-foreground">
                 {faq.answer}
               </p>
-            </AccordionContent>
-          </AccordionItem>
+            </Accordion.Panel>
+          </Accordion.Item>
         ))}
-      </Accordion>
+      </Accordion.Root>
     </div>
   );
 }
