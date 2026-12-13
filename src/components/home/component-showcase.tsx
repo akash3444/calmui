@@ -54,7 +54,7 @@ function ComponentCard({
   const Pattern = getPattern(type, name);
 
   return (
-    <article className="flex h-[24rem] flex-col overflow-hidden rounded-3xl bg-muted">
+    <article className="relative flex h-[24rem] flex-col overflow-hidden rounded-3xl bg-muted">
       <div className="m-2 mb-0 min-h-0 flex-1 overflow-hidden rounded-2xl bg-background">
         <div className="items-center-safe flex size-full justify-center overflow-hidden p-6 [mask-image:linear-gradient(to_bottom,black_85%,transparent)]">
           <div className="flex w-full max-w-sm justify-center">
@@ -141,7 +141,7 @@ export function ComponentShowcase() {
 
       <div className="relative mt-12 lg:mt-16">
         <div
-          className="overflow-clip transition-[max-height] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] motion-reduce:transition-none"
+          className="overflow-clip transition-[max-height] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] contain-paint motion-reduce:transition-none"
           ref={gridRef}
           style={{ maxHeight }}
         >
