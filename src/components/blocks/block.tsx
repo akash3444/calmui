@@ -39,7 +39,7 @@ export function Block({
             })
           }
         >
-          <div className="pe-1.5">
+          <div>
             <div
               className={cn(
                 "mb-4 flex flex-col flex-wrap justify-between gap-2 md:flex-row md:items-end",

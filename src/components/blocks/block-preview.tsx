@@ -70,7 +70,7 @@ const BlockPreview = () => {
   }, []);
 
   return (
-    <div className="shadow-xs/2">
+    <div className="shadow-xs/2 md:-me-6">
       <ResizablePanelGroup direction="horizontal">
         <ResizablePanel defaultSize={120} minSize={30} ref={resizablePanelRef}>
           <div
@@ -94,8 +94,8 @@ const BlockPreview = () => {
             )}
           </div>
         </ResizablePanel>
-        <PanelResizeHandle className="group/resize-handle relative flex w-7 shrink-0 cursor-ew-resize items-center justify-center rounded-full focus-visible:outline-hidden">
-          <span className="h-9.5 w-1.25 rounded-full bg-border transition-colors duration-150 ease-out group-hover/resize-handle:bg-muted-foreground/50 group-focus-visible/resize-handle:bg-muted-foreground/50 group-data-[resize-handle-state=drag]/resize-handle:bg-muted-foreground/70 motion-reduce:transition-none" />
+        <PanelResizeHandle className="group/resize-handle relative flex w-6 shrink-0 cursor-ew-resize items-center rounded-full max-md:hidden focus-visible:outline-hidden">
+          <span className="ms-3 h-9.5 w-1.25 rounded-full bg-border transition-colors duration-150 ease-out group-hover/resize-handle:bg-muted-foreground/50 group-focus-visible/resize-handle:bg-muted-foreground/50 group-data-[resize-handle-state=drag]/resize-handle:bg-muted-foreground/70 motion-reduce:transition-none" />
         </PanelResizeHandle>
         <ResizablePanel defaultSize={0} />
       </ResizablePanelGroup>
