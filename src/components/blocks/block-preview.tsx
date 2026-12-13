@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { ImperativePanelHandle } from "react-resizable-panels";
 import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-} from "@/components/ui/resizable";
+  type ImperativePanelHandle,
+  PanelResizeHandle,
+} from "react-resizable-panels";
+import { ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { blockScreens } from "@/description/blocks";
 import { cn } from "@/lib/utils";
 import { useBlockContext } from "@/providers/block-provider";
@@ -95,8 +94,10 @@ const BlockPreview = () => {
             )}
           </div>
         </ResizablePanel>
-        <ResizableHandle className="w-0" withHandle />
-        <ResizablePanel className="pr-1.5" defaultSize={0} />
+        <PanelResizeHandle className="group/resize-handle relative flex w-7 shrink-0 cursor-ew-resize items-center justify-center rounded-full focus-visible:outline-hidden">
+          <span className="h-9.5 w-1.25 rounded-full bg-border transition-colors duration-150 ease-out group-hover/resize-handle:bg-muted-foreground/50 group-focus-visible/resize-handle:bg-muted-foreground/50 group-data-[resize-handle-state=drag]/resize-handle:bg-muted-foreground/70 motion-reduce:transition-none" />
+        </PanelResizeHandle>
+        <ResizablePanel defaultSize={0} />
       </ResizablePanelGroup>
     </div>
   );
