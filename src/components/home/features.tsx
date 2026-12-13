@@ -98,7 +98,9 @@ function TileText({
       )}
     >
       <div className="flex flex-col gap-1.5">
-        <h3 className="font-medium text-base leading-6">{title}</h3>
+        <h3 className="font-medium text-base leading-6 tracking-[-0.01em]">
+          {title}
+        </h3>
         <p className="max-w-[40ch] text-pretty text-foreground/60 text-sm leading-6 dark:text-muted-foreground">
           {children}
         </p>
@@ -125,7 +127,7 @@ export async function Features() {
   return (
     <>
       <section className={cn(CONTAINER, "py-24 sm:py-32")}>
-        <h2 className="max-w-[20ch] text-balance font-heading font-medium text-3xl leading-[1.12] tracking-[-0.025em] sm:text-[44px]">
+        <h2 className="max-w-[20ch] text-balance font-heading font-medium text-3xl leading-[1.12] tracking-[-0.04em] sm:text-[44px]">
           Start with a finished section, not a blank file.
         </h2>
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:grid-rows-[25rem_24rem]">

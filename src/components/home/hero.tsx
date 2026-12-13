@@ -136,7 +136,7 @@ export function Hero() {
             className="pointer-events-none absolute -top-40 -right-80 -bottom-80 -left-6 -z-10 bg-background max-lg:hidden"
             style={textBackdrop}
           />
-          <h1 className="max-w-[18ch] text-balance font-heading font-medium text-4xl leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-[60px] xl:text-[64px]">
+          <h1 className="max-w-[18ch] text-balance font-heading font-medium text-4xl leading-[1.06] tracking-[-0.045em] sm:text-5xl lg:text-[60px] xl:text-[64px]">
             A running start for whatever you're building
           </h1>
           <p className="mt-5 max-w-[46ch] text-pretty text-base text-muted-foreground leading-relaxed sm:text-lg">

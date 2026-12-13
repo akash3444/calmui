@@ -13,7 +13,7 @@ export function FAQ() {
       id="homepage-faq"
     >
       <div className="flex flex-col gap-4 lg:sticky lg:top-24">
-        <h2 className="max-w-[14ch] text-balance font-heading font-medium text-3xl leading-[1.12] tracking-[-0.025em] sm:text-[44px]">
+        <h2 className="max-w-[14ch] text-balance font-heading font-medium text-3xl leading-[1.12] tracking-[-0.04em] sm:text-[44px]">
           Common questions
         </h2>
         <p className="max-w-[48ch] text-pretty text-muted-foreground leading-relaxed">
@@ -39,7 +39,7 @@ export function FAQ() {
           >
             <Accordion.Header>
               <Accordion.Trigger className="group flex w-full cursor-pointer items-center justify-between gap-6 rounded-3xl px-6 py-5 text-left outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 sm:px-8 sm:py-6">
-                <span className="font-medium text-base leading-6 sm:text-lg">
+                <span className="font-medium text-base leading-6 tracking-[-0.01em] sm:text-lg">
                   {faq.question}
                 </span>
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-background text-muted-foreground transition-colors duration-150 group-hover:text-foreground group-data-[panel-open]:text-foreground">

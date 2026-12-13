@@ -28,11 +28,6 @@ const components = Object.entries(customizedComponents).map(
   })
 );
 
-const totalPatterns = components.reduce(
-  (sum, component) => sum + component.patternCount,
-  0
-);
-
 const formatPatternCount = (count: number) =>
   `${count} ${count === 1 ? "pattern" : "patterns"}`;
 
@@ -130,15 +125,9 @@ export function ComponentShowcase() {
   return (
     <TooltipProvider>
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex flex-col gap-4">
-          <h2 className="max-w-[24ch] text-balance font-heading font-medium text-3xl leading-[1.12] tracking-[-0.025em] sm:text-[44px]">
-            Patterns for the components you already use
-          </h2>
-          <p className="max-w-[48ch] text-pretty text-muted-foreground leading-relaxed">
-            {totalPatterns} variations of {components.length} shadcn/ui
-            components, from a password input to a sortable table.
-          </p>
-        </div>
+        <h2 className="max-w-[24ch] text-balance font-heading font-medium text-3xl leading-[1.12] tracking-[-0.04em] sm:text-[44px]">
+          Patterns for the components you already use
+        </h2>
         <Button
           className="-ml-2.5 w-fit lg:ml-0"
           nativeButton={false}
