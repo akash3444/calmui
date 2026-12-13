@@ -31,9 +31,28 @@ const BlockPreview = () => {
     }
   }, [selectedScreenSize]);
 
+  const contentResizeObserverRef = useRef<ResizeObserver | null>(null);
+
+  useEffect(() => () => contentResizeObserverRef.current?.disconnect(), []);
+
+  const syncIframeHeightToContent = () => {
+    const iframe = iframeRef.current;
+    const iframeBody = iframe?.contentWindow?.document.body;
+    if (!(iframe && iframeBody)) {
+      return;
+    }
+    iframe.style.height = `${iframeBody.scrollHeight}px`;
+  };
+
   const handleIframeLoad = () => {
-    if (iframeRef.current) {
-      iframeRef.current.style.height = `${iframeRef.current.contentWindow?.document.body.scrollHeight}px`;
+    syncIframeHeightToContent();
+    contentResizeObserverRef.current?.disconnect();
+    const iframeBody = iframeRef.current?.contentWindow?.document.body;
+    if (iframeBody) {
+      contentResizeObserverRef.current = new ResizeObserver(
+        syncIframeHeightToContent
+      );
+      contentResizeObserverRef.current.observe(iframeBody);
     }
     setIsIframeHeightDefined(true);
     applyTheme();
