@@ -264,12 +264,16 @@ export const blocks = [
   {
     name: "features-05",
     title: "Features 05",
-    description: "A simple features block",
+    description: "Scrolling row of feature cards with minimal illustrations",
     dependencies: ["lucide-react"],
-    registryDependencies: ["card"],
+    registryDependencies: ["button"],
     files: [
       {
         path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/illustrations.tsx",
         type: "registry:component",
       },
     ],

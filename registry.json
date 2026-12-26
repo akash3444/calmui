@@ -3687,16 +3687,20 @@
       "name": "features-05",
       "type": "registry:block",
       "title": "Features 05",
-      "description": "A simple features block",
+      "description": "Scrolling row of feature cards with minimal illustrations",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
-        "card"
+        "button"
       ],
       "files": [
         {
           "path": "src/registry/blocks/base/features-05/components/features.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-05/components/illustrations.tsx",
           "type": "registry:component"
         }
       ]

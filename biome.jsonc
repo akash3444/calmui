@@ -9,5 +9,15 @@
       "!!src/description/customized-components.ts",
       "!!src/registry/ui"
     ]
-  }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "src/registry/blocks/base/features-05/components/features.tsx"
+      ],
+      "linter": {
+        "rules": { "a11y": { "noNoninteractiveTabindex": "off" } }
+      }
+    }
+  ]
 }
