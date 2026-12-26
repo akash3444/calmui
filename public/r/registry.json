@@ -3641,7 +3641,7 @@
       "name": "features-03",
       "type": "registry:block",
       "title": "Features 03",
-      "description": "A simple features block",
+      "description": "Alternating feature rows with animated isometric illustrations",
       "dependencies": [
         "lucide-react"
       ],
@@ -3651,6 +3651,18 @@
       "files": [
         {
           "path": "src/registry/blocks/base/features-03/components/features.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-03/components/layers-illustration.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-03/components/audience-illustration.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-03/components/isometric.tsx",
           "type": "registry:component"
         }
       ]

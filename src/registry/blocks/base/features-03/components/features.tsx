@@ -1,117 +1,112 @@
-import { ArrowRight, Blocks, Settings2 } from "lucide-react";
-import Image from "next/image";
+import {
+  ArrowRight,
+  ChartNoAxesColumn,
+  LayoutGrid,
+  ListChecks,
+  Move,
+  Shuffle,
+  Users,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Button } from "@/registry/bases/base/ui/button";
+import { AudienceIllustration } from "./audience-illustration";
+import { LayersIllustration } from "./layers-illustration";
+
+const features = [
+  {
+    title: "Design your space",
+    illustration: LayersIllustration,
+    points: [
+      {
+        icon: LayoutGrid,
+        text: "Arrange your blocks in a grid, list, or gallery.",
+      },
+      {
+        icon: Move,
+        text: "Drag and drop any block to put it where you want.",
+      },
+      {
+        icon: Shuffle,
+        text: "Switch layouts at any time and keep your content.",
+      },
+    ],
+    action: "Start designing",
+  },
+  {
+    title: "Engage your audience",
+    illustration: AudienceIllustration,
+    points: [
+      {
+        icon: ListChecks,
+        text: "Add a poll, quiz, or form to any page.",
+      },
+      {
+        icon: Users,
+        text: "Collect answers from everyone in your audience.",
+      },
+      {
+        icon: ChartNoAxesColumn,
+        text: "Watch the results update as answers come in.",
+      },
+    ],
+    action: "Create a poll",
+  },
+];
 
 const Features = () => {
   return (
-    <div className="mx-auto w-full max-w-(--breakpoint-lg) px-6 py-20">
-      <h2 className="font-medium text-4xl/10 tracking-tight md:leading-12">
-        Design and engage: <br />
-        <span className="text-muted-foreground/85">
-          Build smarter spaces and strategies
-        </span>
-      </h2>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-5 lg:grid-cols-3">
-        {/* Card 1 */}
-        <div className="col-span-1 rounded-xl bg-muted p-6 md:col-span-2 lg:col-span-1">
-          {/* Media 1 Mobile */}
-          <Image
-            alt="Workspace planning dashboard"
-            className="mb-6 aspect-video w-full rounded-xl border border-border/60 object-cover md:hidden"
-            height={941}
-            loading="eager"
-            src="/images/plan-smarter-illustration.png"
-            width={1672}
-          />
-
-          <span className="font-medium text-xl tracking-[-0.01em]">
-            Plan Smarter
-          </span>
-
-          <ul className="mt-6 space-y-5">
-            <li>
-              <div className="flex items-start gap-3">
-                <Settings2 className="shrink-0" />
-                <p className="-mt-0.5">
-                  Design your space with drag-and-drop simplicity—create grids,
-                  lists, or galleries in seconds.
-                </p>
+    <section className="px-6 py-20">
+      <div className="mx-auto w-full max-w-(--breakpoint-lg)">
+        <h2 className="max-w-3xl text-balance font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
+          Build pages people respond to
+        </h2>
+        <p className="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground md:mt-5 md:text-xl">
+          Lay out your content your way, then ask your audience what they think
+        </p>
+        <div className="mt-10 grid gap-12 sm:mt-14 md:gap-6">
+          {features.map((feature, index) => (
+            <div
+              className="grid gap-6 md:grid-cols-5 lg:grid-cols-3"
+              key={feature.title}
+            >
+              <div
+                className={cn(
+                  "relative h-72 overflow-hidden rounded-2xl bg-muted sm:h-90 md:col-span-3 md:h-auto md:min-h-90 lg:col-span-2 dark:bg-card",
+                  index % 2 === 0 && "md:order-last"
+                )}
+              >
+                <feature.illustration />
               </div>
-            </li>
-            <li>
-              <div className="flex items-start gap-3">
-                <Blocks className="shrink-0" />
-                <p className="-mt-0.5">
-                  Embed polls, quizzes, or forms to keep your audience engaged.
-                </p>
+              <div className="flex flex-col rounded-2xl md:col-span-2 md:bg-muted md:p-6 lg:col-span-1 dark:md:bg-card">
+                <h3 className="font-medium text-xl tracking-[-0.015em]">
+                  {feature.title}
+                </h3>
+                <ul className="mt-5 space-y-4">
+                  {feature.points.map((point) => (
+                    <li className="flex items-start gap-3" key={point.text}>
+                      <point.icon
+                        aria-hidden="true"
+                        className="mt-0.5 size-5 shrink-0 text-muted-foreground"
+                        strokeWidth={1.75}
+                      />
+                      <p className="text-pretty">{point.text}</p>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-8">
+                  <Button
+                    className="h-10 pointer-coarse:h-11 w-full"
+                    variant="outline"
+                  >
+                    {feature.action} <ArrowRight />
+                  </Button>
+                </div>
               </div>
-            </li>
-          </ul>
-
-          <Button className="mt-8 w-full" variant="outline">
-            Build your strategy <ArrowRight />
-          </Button>
-        </div>
-        {/* Media 1 Desktop */}
-        <Image
-          alt="Workspace planning dashboard"
-          className="col-span-1 hidden h-full w-full rounded-xl border border-border/60 object-cover md:col-span-3 md:block lg:col-span-2"
-          height={941}
-          loading="eager"
-          src="/images/plan-smarter-illustration.png"
-          width={1672}
-        />
-
-        {/* Media 2 Desktop */}
-        <Image
-          alt="Workspace planning dashboard"
-          className="col-span-1 hidden h-full w-full rounded-xl border border-border/60 object-cover md:col-span-3 md:block lg:col-span-2"
-          height={941}
-          src="/images/plan-smarter-illustration.png"
-          width={1672}
-        />
-
-        {/* Card 2 */}
-        <div className="col-span-1 rounded-xl bg-muted p-6 md:col-span-2 lg:col-span-1">
-          {/* Media 2 Mobile */}
-          <Image
-            alt="Workspace planning dashboard"
-            className="mb-6 aspect-video w-full rounded-xl border border-border/60 object-cover md:hidden"
-            height={941}
-            src="/images/plan-smarter-illustration.png"
-            width={1672}
-          />
-
-          <span className="font-medium text-xl tracking-[-0.01em]">
-            Plan Smarter
-          </span>
-
-          <ul className="mt-6 space-y-4">
-            <li>
-              <div className="flex items-start gap-3">
-                <Settings2 className="shrink-0" />
-                <p className="-mt-0.5">
-                  Design your space with drag-and-drop simplicity—create grids,
-                  lists, or galleries in seconds.
-                </p>
-              </div>
-            </li>
-            <li>
-              <div className="flex items-start gap-3">
-                <Blocks className="shrink-0" />
-                <p className="-mt-0.5">
-                  Embed polls, quizzes, or forms to keep your audience engaged.
-                </p>
-              </div>
-            </li>
-          </ul>
-
-          <Button className="mt-8 w-full" variant="outline">
-            Build your strategy <ArrowRight />
-          </Button>
+            </div>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

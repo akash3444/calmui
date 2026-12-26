@@ -219,12 +219,25 @@ export const blocks = [
   {
     name: "features-03",
     title: "Features 03",
-    description: "A simple features block",
+    description:
+      "Alternating feature rows with animated isometric illustrations",
     dependencies: ["lucide-react"],
     registryDependencies: ["button"],
     files: [
       {
         path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/layers-illustration.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/audience-illustration.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/isometric.tsx",
         type: "registry:component",
       },
     ],
