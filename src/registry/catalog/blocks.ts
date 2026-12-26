@@ -283,12 +283,19 @@ export const blocks = [
   {
     name: "features-06",
     title: "Features 06",
-    description: "A simple features block",
+    description: "Bento features grid with simple isometric illustrations",
     dependencies: ["lucide-react"],
-    registryDependencies: ["button"],
     files: [
       {
         path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/illustrations.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/solids.tsx",
         type: "registry:component",
       },
     ],

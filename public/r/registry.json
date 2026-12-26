@@ -3709,16 +3709,21 @@
       "name": "features-06",
       "type": "registry:block",
       "title": "Features 06",
-      "description": "A simple features block",
+      "description": "Bento features grid with simple isometric illustrations",
       "dependencies": [
         "lucide-react"
-      ],
-      "registryDependencies": [
-        "button"
       ],
       "files": [
         {
           "path": "src/registry/blocks/base/features-06/components/features.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-06/components/illustrations.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-06/components/solids.tsx",
           "type": "registry:component"
         }
       ]
