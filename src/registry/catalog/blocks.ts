@@ -185,11 +185,14 @@ export const blocks = [
   {
     name: "features-01",
     title: "Features 01",
-    description: "A simple features block",
-    dependencies: ["lucide-react"],
+    description: "Feature cards led by neutral, theme-aware illustrations",
     files: [
       {
         path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/feature-visuals.tsx",
         type: "registry:component",
       },
     ],

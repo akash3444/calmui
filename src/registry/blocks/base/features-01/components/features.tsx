@@ -1,77 +1,73 @@
 import {
-  Blocks,
-  Bot,
-  ChartPie,
-  Film,
-  MessageCircle,
-  Settings2,
-} from "lucide-react";
+  AiVisual,
+  AnalyticsVisual,
+  CollaborationVisual,
+  LayoutsVisual,
+  MediaVisual,
+  WidgetsVisual,
+} from "./feature-visuals";
 
 const features = [
   {
-    icon: Settings2,
+    visual: LayoutsVisual,
     title: "Customizable Layouts",
-    description:
-      "Design your space with drag-and-drop simplicity—create grids, lists, or galleries in seconds.",
+    description: "Drag and drop blocks into grids, lists, or galleries.",
   },
   {
-    icon: Blocks,
+    visual: WidgetsVisual,
     title: "Interactive Widgets",
-    description:
-      "Embed polls, quizzes, or forms to keep your audience engaged.",
+    description: "Add polls, quizzes, and forms that keep people engaged.",
   },
   {
-    icon: Bot,
+    visual: AiVisual,
     title: "AI-Powered Tools",
-    description:
-      "Generate summaries, auto-format content, or translate into multiple languages seamlessly.",
+    description: "Summarize, format, and translate content in one click.",
   },
   {
-    icon: Film,
+    visual: MediaVisual,
     title: "Media Integrations",
-    description:
-      "Connect with Spotify, Instagram, or your own media library for dynamic visuals and sound.",
+    description: "Bring in Spotify, Instagram, or your own media library.",
   },
   {
-    icon: ChartPie,
+    visual: AnalyticsVisual,
     title: "Advanced Analytics",
-    description:
-      "Track engagement, clicks, and user activity with intuitive charts and reports.",
+    description: "Track clicks, engagement, and activity in clear charts.",
   },
   {
-    icon: MessageCircle,
-    title: "Seamless Collaboration",
-    description:
-      "Comment, tag, and assign tasks directly within your documents.",
+    visual: CollaborationVisual,
+    title: "Team Collaboration",
+    description: "Comment, tag, and assign tasks right in your documents.",
   },
 ];
 
 const Features = () => {
   return (
-    <div className="px-6 py-20">
-      <h2 className="mx-auto max-w-3xl text-center text-4xl font-medium tracking-tighter">
+    <section className="px-6 py-20">
+      <h2 className="mx-auto max-w-3xl text-balance text-center font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
         Ready out of the box
       </h2>
-      <p className="mt-3 text-pretty text-center text-lg text-muted-foreground tracking-[-0.01em] sm:text-2xl">
+      <p className="mx-auto mt-4 max-w-2xl text-pretty text-center text-lg text-muted-foreground md:mt-5 md:text-xl">
         Simple, customizable, and easy to drop into your workflow
       </p>
       <div className="mx-auto mt-10 grid max-w-(--breakpoint-lg) gap-6 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((feature) => (
           <div
-            className="flex flex-col rounded-xl border bg-card p-6"
+            className="rounded-2xl border bg-card p-1.5 text-card-foreground"
             key={feature.title}
           >
-            <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-full bg-muted">
-              <feature.icon className="size-5" />
+            <div className="aspect-8/5 rounded-[10px] bg-muted dark:bg-background">
+              <feature.visual />
             </div>
-            <span className="font-medium text-lg">{feature.title}</span>
-            <p className="mt-1 text-[15px] text-foreground/80">
-              {feature.description}
-            </p>
+            <div className="px-4 pt-5 pb-4">
+              <h3 className="font-medium text-lg">{feature.title}</h3>
+              <p className="mt-1 text-pretty text-base">
+                {feature.description}
+              </p>
+            </div>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

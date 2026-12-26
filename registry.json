@@ -3609,13 +3609,14 @@
       "name": "features-01",
       "type": "registry:block",
       "title": "Features 01",
-      "description": "A simple features block",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "description": "Feature cards led by neutral, theme-aware illustrations",
       "files": [
         {
           "path": "src/registry/blocks/base/features-01/components/features.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-01/components/feature-visuals.tsx",
           "type": "registry:component"
         }
       ]
