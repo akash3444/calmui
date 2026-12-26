@@ -71,10 +71,10 @@ const Features = () => {
   return (
     <div className="px-6 py-20">
       <div className="mx-auto w-full max-w-(--breakpoint-xl)">
-        <h2 className="text-4xl font-medium tracking-tight text-pretty sm:mx-auto sm:max-w-xl sm:text-center md:leading-[1.2]">
+        <h2 className="text-balance font-medium text-4xl tracking-[-0.03em] sm:mx-auto sm:max-w-3xl sm:text-center md:text-5xl/[1.1]">
           Strengthen your strategy
         </h2>
-        <p className="mt-3 text-pretty text-muted-foreground text-xl -tracking-[0.01em] sm:text-center md:text-2xl">
+        <p className="mt-4 text-pretty text-lg text-muted-foreground sm:mx-auto sm:max-w-2xl sm:text-center md:mt-5 md:text-xl">
           No complex configs. Just copy, paste, and start building
         </p>
         <div className="mt-12 grid gap-6 sm:mt-18 sm:gap-y-8 md:grid-cols-2 lg:grid-cols-3">

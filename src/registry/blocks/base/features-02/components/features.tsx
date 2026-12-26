@@ -20,10 +20,10 @@ const Features = () => {
   return (
     <div className="flex min-h-screen items-center justify-center px-6 py-20">
       <div className="w-full grow sm:max-w-(--breakpoint-md) lg:max-w-(--breakpoint-lg)">
-        <h2 className="mx-auto text-center text-4xl font-medium tracking-tighter sm:leading-[1.2]">
+        <h2 className="mx-auto max-w-3xl text-balance text-center font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
           Where ideas take shape
         </h2>
-        <p className="mt-3 text-pretty text-center text-lg text-muted-foreground tracking-[-0.01em] sm:text-2xl">
+        <p className="mx-auto mt-4 max-w-2xl text-pretty text-center text-lg text-muted-foreground md:mt-5 md:text-xl">
           No complex configs. Just copy, paste, and start building
         </p>
         <div className="mt-18 grid w-full gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

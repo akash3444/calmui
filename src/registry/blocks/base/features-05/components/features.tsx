@@ -51,10 +51,10 @@ const Features = () => {
   return (
     <div className="px-6 py-20">
       <div className="mx-auto w-full max-w-(--breakpoint-lg)">
-        <h2 className="text-pretty text-center font-medium text-4xl tracking-tight">
+        <h2 className="mx-auto max-w-3xl text-balance text-center font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
           What makes it different
         </h2>
-        <p className="mt-3 text-center text-lg text-muted-foreground tracking-[-0.01em] md:text-2xl">
+        <p className="mx-auto mt-4 max-w-2xl text-pretty text-center text-lg text-muted-foreground md:mt-5 md:text-xl">
           Minimal setup, clean structure, and easy customization
         </p>
         <div className="mx-auto mt-18 grid w-full gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-3">

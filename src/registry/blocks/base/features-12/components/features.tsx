@@ -34,10 +34,10 @@ export default function Features() {
       <strong className="font-medium text-muted-foreground text-sm uppercase tracking-wide">
         Why Choose Us
       </strong>
-      <h2 className="mx-auto mt-5 max-w-[32ch] text-4xl/tight font-medium tracking-tight text-balance">
+      <h2 className="mx-auto mt-5 max-w-3xl text-balance font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
         Pioneering smart assistants for two decades
       </h2>
-      <p className="mt-5 text-muted-foreground text-xl -tracking-[0.01em] sm:text-2xl">
+      <p className="mx-auto mt-4 max-w-2xl text-pretty text-lg text-muted-foreground md:mt-5 md:text-xl">
         We are constantly always keep pace with the time.
       </p>
 
