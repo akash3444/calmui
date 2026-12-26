@@ -3671,16 +3671,14 @@
       "name": "features-04",
       "type": "registry:block",
       "title": "Features 04",
-      "description": "A simple features block",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "accordion"
-      ],
+      "description": "Six-card features grid with animated line drawings",
       "files": [
         {
           "path": "src/registry/blocks/base/features-04/components/features.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-04/components/line-drawing.tsx",
           "type": "registry:component"
         }
       ]

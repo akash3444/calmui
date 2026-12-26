@@ -1,106 +1,71 @@
-import {
-  BookCheck,
-  ChartPie,
-  FolderSync,
-  Goal,
-  Users,
-  Zap,
-} from "lucide-react";
-import Image from "next/image";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/registry/bases/base/ui/accordion";
+import { type Drawing, LineDrawing } from "./line-drawing";
 
-const features = [
+const features: { title: string; description: string; drawing: Drawing }[] = [
   {
-    icon: Goal,
     title: "Identify Opportunities",
-    description:
-      "Easily uncover untapped areas to explore and expand your reach effortlessly and effectively.",
+    description: "Find the gaps others missed and act on the best ones.",
+    drawing: "cone",
   },
   {
-    icon: BookCheck,
-    title: "Build Authority",
-    description:
-      "Create valuable content that resonates, inspires trust, and positions you as an expert.",
+    title: "Engage Your Audience",
+    description: "Ask with polls, quizzes, and forms, and hear back fast.",
+    drawing: "rays",
   },
   {
-    icon: ChartPie,
-    title: "Instant Insights",
-    description:
-      "Gain immediate, actionable insights with a quick glance, enabling fast decision-making.",
-  },
-  {
-    icon: Users,
-    title: "Engage with Your Audience",
-    description:
-      "Boost audience engagement with interactive features like polls, quizzes, and forms.",
-  },
-  {
-    icon: FolderSync,
     title: "Automate Your Workflow",
-    description:
-      "Streamline your processes by automating repetitive tasks, saving time and reducing effort.",
+    description: "Hand repetitive tasks to rules that run themselves.",
+    drawing: "loops",
   },
   {
-    icon: Zap,
-    title: "Accelerate Growth",
-    description:
-      "Supercharge your growth by implementing strategies that drive results quickly and efficiently.",
+    title: "Work as a Team",
+    description: "Plan, comment, and decide together in one shared place.",
+    drawing: "knot",
+  },
+  {
+    title: "Protect Your Data",
+    description: "Choose who sees what, with safe defaults from day one.",
+    drawing: "twist",
+  },
+  {
+    title: "Reach Everyone",
+    description: "Show up in every language and time zone you serve.",
+    drawing: "globe",
   },
 ];
 
 const Features = () => {
   return (
-    <div className="mx-auto w-full max-w-(--breakpoint-lg) px-6 py-20">
-      <h2 className="max-w-lg text-pretty font-medium text-4xl/snug tracking-tight">
-        Build scalable interfaces with minimal effort
-      </h2>
-      <div className="mx-auto mt-8 grid w-full gap-12 md:mt-12 md:grid-cols-2">
-        <div>
-          <Accordion className="w-full" defaultValue={["item-0"]}>
-            {features.map(({ title, description, icon: Icon }, index) => (
-              <AccordionItem
-                className="group/accordion-item data-[state=open]:border-foreground data-[state=open]:border-b-2"
-                key={title}
-                value={`item-${index}`}
-              >
-                <AccordionTrigger className="[&>svg]:hidden! text-lg group-first/accordion-item:pt-0">
-                  <div className="flex items-center gap-4 font-medium">
-                    <Icon />
-                    {title}
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="ps-10 text-[17px] text-muted-foreground leading-relaxed">
+    <section className="px-6 py-20">
+      <div className="mx-auto w-full max-w-(--breakpoint-lg)">
+        <h2 className="text-balance font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
+          Bring your best ideas to life.{" "}
+          <span className="block text-muted-foreground">
+            We’ll handle the rest.
+          </span>
+        </h2>
+        <div className="mt-10 grid gap-3 sm:mt-14 md:grid-cols-3 md:gap-4 lg:gap-6">
+          {features.map(({ title, description, drawing }) => (
+            <div
+              className="flex items-center gap-5 rounded-2xl bg-muted p-5 md:flex-col md:items-stretch md:gap-8 lg:p-6 dark:bg-card"
+              key={title}
+            >
+              <LineDrawing
+                className="w-24 shrink-0 sm:w-32 md:mx-auto md:w-full md:max-w-56"
+                drawing={drawing}
+              />
+              <div>
+                <h3 className="font-medium text-lg tracking-[-0.015em] lg:text-xl">
+                  {title}
+                </h3>
+                <p className="mt-1 text-pretty text-base text-foreground/70">
                   {description}
-                  <Image
-                    alt="Scalable interface dashboard"
-                    className="mt-6 mb-2 aspect-video w-full rounded-xl object-cover md:hidden"
-                    height={1086}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    src="/images/scalable-interface-illustration.png"
-                    width={1448}
-                  />
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
-
-        {/* Media */}
-        <Image
-          alt="Scalable interface dashboard"
-          className="hidden h-full w-full rounded-xl object-cover md:block"
-          height={1086}
-          loading="eager"
-          src="/images/scalable-interface-illustration.png"
-          width={1448}
-        />
       </div>
-    </div>
+    </section>
   );
 };
 
