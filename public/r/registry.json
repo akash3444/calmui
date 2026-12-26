@@ -3625,10 +3625,14 @@
       "name": "features-02",
       "type": "registry:block",
       "title": "Features 02",
-      "description": "A simple features block",
+      "description": "Features led by animated, theme-aware dot patterns",
       "files": [
         {
           "path": "src/registry/blocks/base/features-02/components/features.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-02/components/dot-matrix.tsx",
           "type": "registry:component"
         }
       ]

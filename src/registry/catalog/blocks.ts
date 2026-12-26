@@ -202,10 +202,14 @@ export const blocks = [
   {
     name: "features-02",
     title: "Features 02",
-    description: "A simple features block",
+    description: "Features led by animated, theme-aware dot patterns",
     files: [
       {
         path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/dot-matrix.tsx",
         type: "registry:component",
       },
     ],
