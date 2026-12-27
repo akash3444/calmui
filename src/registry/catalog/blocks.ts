@@ -1931,6 +1931,28 @@ export const blocks = [
     preview: "components/features",
   },
   {
+    name: "features-16",
+    title: "Features 16",
+    description: "Money app features shown on phone screens",
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/phone.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/screens.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["features"],
+    preview: "components/features",
+  },
+  {
     name: "features-17",
     title: "Features 17",
     description: "3x3 features grid with line icons and full-width hairlines",

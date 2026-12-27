@@ -326,6 +326,14 @@ export const blocks: RegistryBlock[] = [
     categories: [categories.features],
   },
   {
+    name: "features-16",
+    title: "Features 16",
+    description: "Money app features shown on phone screens",
+    component: React.lazy(() => import("@/registry/blocks/base/features-16/components/features")),
+    files: [{ path: "components/features.tsx" }, { path: "components/phone.tsx" }, { path: "components/screens.tsx" }],
+    categories: [categories.features],
+  },
+  {
     name: "features-17",
     title: "Features 17",
     description: "3x3 features grid with line icons and full-width hairlines",

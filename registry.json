@@ -5530,6 +5530,29 @@
       ]
     },
     {
+      "name": "features-16",
+      "type": "registry:block",
+      "title": "Features 16",
+      "description": "Money app features shown on phone screens",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/base/features-16/components/features.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-16/components/phone.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-16/components/screens.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "features-17",
       "type": "registry:block",
       "title": "Features 17",
