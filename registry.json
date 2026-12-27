@@ -5530,6 +5530,21 @@
       ]
     },
     {
+      "name": "features-17",
+      "type": "registry:block",
+      "title": "Features 17",
+      "description": "3x3 features grid with line icons and full-width hairlines",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/base/features-17/components/features.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "faq-07",
       "type": "registry:block",
       "title": "FAQ 07",

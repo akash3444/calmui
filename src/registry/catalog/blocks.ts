@@ -1931,6 +1931,20 @@ export const blocks = [
     preview: "components/features",
   },
   {
+    name: "features-17",
+    title: "Features 17",
+    description: "3x3 features grid with line icons and full-width hairlines",
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "components/features.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["features"],
+    preview: "components/features",
+  },
+  {
     name: "faq-07",
     title: "FAQ 07",
     description: "A simple FAQ block",
