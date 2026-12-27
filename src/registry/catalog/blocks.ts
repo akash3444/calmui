@@ -305,11 +305,14 @@ export const blocks = [
   {
     name: "features-07",
     title: "Features 07",
-    description: "A simple features block",
-    dependencies: ["lucide-react"],
+    description: "Two-column features list with small line illustrations",
     files: [
       {
         path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/illustrations.tsx",
         type: "registry:component",
       },
     ],

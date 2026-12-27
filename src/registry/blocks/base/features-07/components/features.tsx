@@ -1,107 +1,78 @@
 import {
-  BookCheck,
-  ChartPie,
-  FolderSync,
-  Goal,
-  Users,
-  Zap,
-} from "lucide-react";
-import Link from "next/link";
+  Chat,
+  Clipboard,
+  Coupon,
+  OpenSign,
+  RouteMap,
+  Wallet,
+} from "./illustrations";
 
 const features = [
   {
-    icon: Goal,
-    title: "Identify opportunities",
-    description:
-      "Easily uncover untapped areas to explore and expand your reach.",
-    image: "https://www.fffuel.co/images/dddepth-preview/dddepth-051.jpg",
+    title: "Open your storefront",
+    description: "Pick a theme, add your products, and go live today.",
+    Illustration: OpenSign,
   },
   {
-    icon: BookCheck,
-    title: "Build authority",
-    description: "Create valuable content that resonates and inspires trust.",
-    image: "https://www.fffuel.co/images/dddepth-preview/dddepth-248.jpg",
+    title: "Take any payment",
+    description: "Cards, wallets, and bank transfers in one checkout.",
+    Illustration: Wallet,
   },
   {
-    icon: ChartPie,
-    title: "Instant insights",
-    description: "Gain immediate, actionable insights with a quick glance.",
-    image: "https://www.fffuel.co/images/dddepth-preview/dddepth-177.jpg",
+    title: "Keep stock in check",
+    description: "Counts update with every sale, online or in person.",
+    Illustration: Clipboard,
   },
   {
-    icon: Users,
-    title: "Engage with your audience",
-    description: "Boost audience engagement with interactive features.",
-    image: "https://www.fffuel.co/images/dddepth-preview/dddepth-012.jpg",
+    title: "Ship anywhere",
+    description: "Compare rates and print labels for any carrier.",
+    Illustration: RouteMap,
   },
   {
-    icon: FolderSync,
-    title: "Automate your workflow",
-    description: "Streamline your processes by automating repetitive tasks.",
-    image: "https://www.fffuel.co/images/dddepth-preview/dddepth-045.jpg",
+    title: "Reward your regulars",
+    description: "Send gift cards and offers people come back for.",
+    Illustration: Coupon,
   },
   {
-    icon: Zap,
-    title: "Accelerate growth",
-    description: "Supercharge your growth by implementing strategies.",
-    image: "https://www.fffuel.co/images/dddepth-preview/dddepth-028.jpg",
-  },
-  {
-    icon: BookCheck,
-    title: "Build authority",
-    description: "Create valuable content that resonates and inspires trust.",
-    image: "https://www.fffuel.co/images/dddepth-preview/dddepth-031.jpg",
-  },
-  {
-    icon: ChartPie,
-    title: "Instant insights",
-    description: "Gain immediate, actionable insights with a quick glance.",
-    image: "https://www.fffuel.co/images/dddepth-preview/dddepth-034.jpg",
-  },
-  {
-    icon: Goal,
-    title: "Identify opportunities",
-    description:
-      "Easily uncover untapped areas to explore and expand your reach.",
-    image: "https://www.fffuel.co/images/dddepth-preview/dddepth-059.jpg",
+    title: "Help every customer",
+    description: "Answer chat and email from one shared inbox.",
+    Illustration: Chat,
   },
 ];
 
 const Features = () => {
   return (
     <div className="px-6 py-20">
-      <div className="mx-auto w-full max-w-(--breakpoint-xl)">
-        <h2 className="text-balance font-medium text-4xl tracking-[-0.03em] sm:mx-auto sm:max-w-3xl sm:text-center md:text-5xl/[1.1]">
-          Strengthen your strategy
-        </h2>
-        <p className="mt-4 text-pretty text-lg text-muted-foreground sm:mx-auto sm:max-w-2xl sm:text-center md:mt-5 md:text-xl">
-          No complex configs. Just copy, paste, and start building
-        </p>
-        <div className="mt-12 grid gap-6 sm:mt-18 sm:gap-y-8 md:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature, index) => (
-            <Link href="#" key={index}>
-              <div className="-mx-2 flex max-w-lg items-center gap-6 rounded-lg sm:mx-0">
-                <div className="aspect-square h-24 shrink-0 overflow-hidden rounded-lg border border-border/20 bg-muted">
-                  <img
-                    alt=""
-                    className="size-full object-cover"
-                    height={96}
-                    src={feature.image}
-                    width={96}
-                  />
-                </div>
-                <div className="">
-                  <span className="font-medium text-lg tracking-[-0.015em]">
-                    {feature.title}
-                  </span>
-                  <p className="mt-1 text-pretty text-muted-foreground">
-                    {feature.description}
-                  </p>
-                </div>
-              </div>
-            </Link>
-          ))}
+      <div className="mx-auto max-w-(--breakpoint-lg)">
+        <div className="sm:text-center">
+          <h2 className="text-balance font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
+            Everything your shop needs
+          </h2>
+          <p className="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground sm:mx-auto md:mt-5 md:text-xl">
+            Sell, ship, and look after customers from one place.
+          </p>
         </div>
+        <ul className="mt-10 grid gap-x-10 gap-y-10 sm:mt-14 sm:gap-y-6 lg:grid-cols-2 lg:gap-y-8">
+          {features.map(({ title, description, Illustration }) => (
+            <li
+              className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6"
+              key={title}
+            >
+              <div className="pointer-events-none relative flex h-42 shrink-0 select-none items-center justify-center overflow-hidden rounded-3xl bg-muted sm:w-50 dark:bg-card">
+                <div className="absolute inset-0 bg-[repeating-linear-gradient(-45deg,var(--line)_0_1px,transparent_1px_8px)] [--line:color-mix(in_srgb,var(--foreground)_11%,transparent)] [mask-image:radial-gradient(black_20%,transparent_75%)]" />
+                <Illustration />
+              </div>
+              <div>
+                <h3 className="font-medium text-lg tracking-[-0.015em]">
+                  {title}
+                </h3>
+                <p className="mt-1 text-pretty text-base text-foreground/70">
+                  {description}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

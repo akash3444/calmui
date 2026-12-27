@@ -3732,13 +3732,14 @@
       "name": "features-07",
       "type": "registry:block",
       "title": "Features 07",
-      "description": "A simple features block",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "description": "Two-column features list with small line illustrations",
       "files": [
         {
           "path": "src/registry/blocks/base/features-07/components/features.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-07/components/illustrations.tsx",
           "type": "registry:component"
         }
       ]
