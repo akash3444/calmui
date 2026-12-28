@@ -103,17 +103,17 @@ export const SavingScreen = () => (
 );
 
 const friends = [
-  { id: 82, hasPaid: true },
-  { id: 90, hasPaid: true },
-  { id: 97, hasPaid: false },
+  { name: "mia", hasPaid: true },
+  { name: "noah", hasPaid: true },
+  { name: "lin", hasPaid: false },
 ];
 
 export const SplitScreen = () => (
   <Phone size="small">
     <Amount label="Dinner" value="$72" />
     <div className="mt-3.5 flex justify-between text-center text-xs tabular-nums">
-      {friends.map(({ id, hasPaid }) => (
-        <div key={id}>
+      {friends.map(({ name, hasPaid }) => (
+        <div key={name}>
           <div className="relative">
             <img
               alt=""
@@ -121,10 +121,10 @@ export const SplitScreen = () => (
                 "size-12 rounded-full object-cover",
                 !hasPaid && "opacity-40 grayscale"
               )}
-              height={48}
+              height={160}
               loading="lazy"
-              src={`https://mockmind-api.uifaces.co/content/human/${id}.jpg`}
-              width={48}
+              src={`https://calmui.dev/images/avatars/${name}.webp`}
+              width={160}
             />
             {hasPaid && (
               <span className="absolute -right-0.5 -bottom-0.5 flex size-4.5 items-center justify-center rounded-full bg-foreground text-background ring-2 ring-background">
