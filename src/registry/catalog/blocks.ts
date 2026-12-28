@@ -1821,14 +1821,19 @@ export const blocks = [
   {
     name: "features-08",
     title: "Features 08",
-    description: "A simple features block",
+    description: "Trip planner features in zigzag rows with corner patterns",
+    dependencies: ["lucide-react"],
     files: [
       {
         path: "components/features.tsx",
         type: "registry:component",
       },
       {
-        path: "components/stats-card.tsx",
+        path: "components/patterns.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/pictures.tsx",
         type: "registry:component",
       },
     ],

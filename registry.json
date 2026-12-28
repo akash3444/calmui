@@ -5421,14 +5421,21 @@
       "name": "features-08",
       "type": "registry:block",
       "title": "Features 08",
-      "description": "A simple features block",
+      "description": "Trip planner features in zigzag rows with corner patterns",
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "src/registry/blocks/base/features-08/components/features.tsx",
           "type": "registry:component"
         },
         {
-          "path": "src/registry/blocks/base/features-08/components/stats-card.tsx",
+          "path": "src/registry/blocks/base/features-08/components/patterns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-08/components/pictures.tsx",
           "type": "registry:component"
         }
       ]

@@ -1,84 +1,79 @@
-import {
-  Cable,
-  Code,
-  Contrast,
-  MonitorSmartphone,
-  SquareDashedMousePointer,
-  Zap,
-} from "lucide-react";
-import { StatsCard } from "./stats-card";
+import { IconsPattern, ScallopsPattern, WavesPattern } from "./patterns";
+import { BoardingPass, DayPlan, RouteMap } from "./pictures";
 
 const features = [
   {
-    title: "Blazing Fast Performance",
+    title: "Plan day by day",
     description:
-      "Optimized for speed with minimal loading times and instant interactions, ensuring a smooth experience across devices.",
-    icon: Zap,
+      "Add the places you want to see and put them in the order that works.",
+    pictureLabel:
+      "A day in Rome with five stops, from morning coffee to the hotel",
+    Picture: DayPlan,
+    Pattern: WavesPattern,
   },
   {
-    title: "Fully Customizable",
-    description:
-      "Tailor every component to match your brand or workflow — with built-in support for themes, layouts, and configurations.",
-    icon: SquareDashedMousePointer,
+    title: "Find your way around",
+    description: "See every stop on the map, with the best route between them.",
+    pictureLabel:
+      "A street map with a route through three stops, next the Colosseum in 12 minutes",
+    Picture: RouteMap,
+    Pattern: ScallopsPattern,
   },
   {
-    title: "Developer-Friendly",
+    title: "Keep bookings together",
     description:
-      "Built with clean, modern code and best practices in mind, making it easy to integrate, extend, and scale.",
-    icon: Code,
-  },
-  {
-    title: "Responsive by Default",
-    description:
-      "Every component is designed to look great on all screen sizes — no extra work needed to make things mobile-friendly.",
-    icon: MonitorSmartphone,
-  },
-  {
-    title: "Accessible for Everyone",
-    description:
-      "Built with accessibility best practices in mind to ensure an inclusive experience for all users, regardless of ability.",
-    icon: Contrast,
-  },
-  {
-    title: "Seamless Integration",
-    description:
-      "Easily connect with your favorite tools, APIs, and services — whether it's authentication, databases, or third-party libraries.",
-    icon: Cable,
+      "Your flights, hotels, and tickets are ready when you need them, even offline.",
+    pictureLabel: "A boarding pass from New York to Rome",
+    Picture: BoardingPass,
+    Pattern: IconsPattern,
   },
 ];
 
 const Features = () => {
   return (
-    <div className="mx-auto flex max-w-7xl flex-col px-6 py-20">
-      <h2 className="mx-auto max-w-3xl text-balance text-center font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
-        All the right tools
-      </h2>
-      <p className="mx-auto mt-4 max-w-2xl text-pretty text-center text-lg text-muted-foreground md:mt-5 md:text-xl">
-        Practical components designed for production
-      </p>
+    <div className="px-6 py-20">
+      <div className="mx-auto w-full max-w-(--breakpoint-lg)">
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <h2 className="text-balance font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
+            Plan the whole trip in one place
+          </h2>
+          <p className="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground md:mt-5 md:text-xl">
+            Fill your days, find your way around, and keep every booking close.
+          </p>
+        </div>
 
-      <div className="mt-20 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map((feature, index) => (
-          <div
-            className="rounded-xl border border-border/80 bg-card px-5 pt-7 pb-0 shadow-xs/3"
-            key={index}
-          >
-            <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted text-foreground">
-                <feature.icon className="h-5 w-5" />
+        <div className="mt-12 space-y-4 md:mt-16 md:space-y-6">
+          {features.map(
+            ({ title, description, pictureLabel, Picture, Pattern }) => (
+              <div
+                className="group relative grid overflow-hidden rounded-3xl bg-muted md:grid-cols-2 dark:bg-card"
+                key={title}
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 hidden h-[78%] w-1/2 [mask-image:radial-gradient(120%_105%_at_0_0,black_15%,transparent_78%)] group-odd:left-0 group-even:right-0 group-even:-scale-x-100 md:block"
+                >
+                  <Pattern />
+                </div>
+                <div className="relative px-7 pt-8 pb-2 md:self-end md:p-10 md:group-even:order-last lg:p-12">
+                  <h3 className="text-balance font-medium text-2xl tracking-[-0.02em] lg:text-[1.75rem]/[1.2]">
+                    {title}
+                  </h3>
+                  <p className="mt-2.5 max-w-lg text-pretty text-base text-foreground/70 md:max-w-sm lg:text-lg/relaxed">
+                    {description}
+                  </p>
+                </div>
+                <div
+                  aria-label={pictureLabel}
+                  className="@container/picture pointer-events-none relative h-100 min-w-0 select-none md:h-108 min-[35rem]:max-md:h-112"
+                  role="img"
+                >
+                  <Picture />
+                </div>
               </div>
-              <h3 className="font-medium text-lg tracking-[-0.005em]">
-                {feature.title}
-              </h3>
-            </div>
-            <p className="mt-4 text-base text-foreground/80">
-              {feature.description}
-            </p>
-            <div className="mt-8 -mr-5">
-              <StatsCard className="rounded-br-lg" />
-            </div>
-          </div>
-        ))}
+            )
+          )}
+        </div>
       </div>
     </div>
   );
