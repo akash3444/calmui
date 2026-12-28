@@ -1874,10 +1874,19 @@ export const blocks = [
   {
     name: "features-11",
     title: "Features 11",
-    description: "A simple features block",
+    description: "Team inbox features around a phone on a paper cloud sky",
+    dependencies: ["lucide-react"],
     files: [
       {
         path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/clouds.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/phone.tsx",
         type: "registry:component",
       },
     ],

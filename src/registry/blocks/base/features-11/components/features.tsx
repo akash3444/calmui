@@ -1,124 +1,120 @@
-import {
-  Cable,
-  Code,
-  Contrast,
-  MonitorSmartphone,
-  SquareDashedMousePointer,
-  Zap,
-} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Clouds } from "./clouds";
+import { Phone } from "./phone";
 
 const features = [
   {
-    title: "Blazing Fast Performance",
-    description:
-      "Optimized for speed with minimal loading times and instant interactions, ensuring a smooth experience across devices.",
-    icon: Zap,
+    title: "Give it an owner",
+    description: "Everyone can see who is answering.",
+    side: "left",
+    position: "lg:top-[80px]",
   },
   {
-    title: "Fully Customizable",
-    description:
-      "Tailor every component to match your brand or workflow — with built-in support for themes, layouts, and configurations.",
-    icon: SquareDashedMousePointer,
+    title: "Talk in private",
+    description: "Ask your team right under the email. Customers never see it.",
+    side: "right",
+    position: "lg:top-[278px]",
   },
   {
-    title: "Developer-Friendly",
-    description:
-      "Built with clean, modern code and best practices in mind, making it easy to integrate, extend, and scale.",
-    icon: Code,
+    title: "See what’s done",
+    description: "Answered emails get a check, so nobody replies twice.",
+    side: "left",
+    position: "lg:top-[430px]",
   },
   {
-    title: "Responsive by Default",
-    description:
-      "Every component is designed to look great on all screen sizes — no extra work needed to make things mobile-friendly.",
-    icon: MonitorSmartphone,
-  },
-  {
-    title: "Accessible for Everyone",
-    description:
-      "Built with accessibility best practices in mind to ensure an inclusive experience for all users, regardless of ability.",
-    icon: Contrast,
-  },
-  {
-    title: "Seamless Integration",
-    description:
-      "Easily connect with your favorite tools, APIs, and services — whether it's authentication, databases, or third-party libraries.",
-    icon: Cable,
+    title: "Send it later",
+    description: "Write now and let it go out in the morning.",
+    side: "right",
+    position: "lg:top-[430px]",
   },
 ];
 
+const PlanePointer = ({ className }: { className?: string }) => (
+  <svg
+    aria-hidden="true"
+    className={cn("pointer-events-none overflow-visible", className)}
+    fill="none"
+    height="80"
+    stroke="currentColor"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    viewBox="0 0 124 80"
+    width="124"
+  >
+    <path
+      d="M12 14C46 9 86 20 77 42C70 58 45 54 50 38C55 23 70 58 90 58"
+      strokeDasharray="1 5.5"
+      strokeWidth="2"
+    />
+    <path
+      className="fill-foreground"
+      d="m114 58-25-10 6 10-6 10z"
+      strokeWidth="1.5"
+    />
+    <path className="stroke-background" d="M96 58h11" strokeWidth="1.25" />
+  </svg>
+);
+
 const Features = () => {
   return (
-    <div className="mx-auto flex max-w-7xl flex-col px-6 py-20">
-      <h2 className="mx-auto max-w-3xl text-balance text-center font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
-        Engineered for speed
-      </h2>
-      <p className="mx-auto mt-4 max-w-2xl text-pretty text-center text-lg text-muted-foreground md:mt-5 md:text-xl">
-        Designed for speed, flexibility, and ease of use
-      </p>
+    <div className="px-6 py-20">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <h2 className="text-balance font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
+            Answer every email as a team
+          </h2>
+          <p className="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground md:mt-5 md:text-xl">
+            Share one inbox, split the work, and never reply twice.
+          </p>
+        </div>
 
-      <div className="mt-20 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map((feature, index) => (
-          <div
-            className="relative overflow-hidden rounded-xl border bg-card p-6 dark:border-card-foreground/7"
-            key={index}
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/5 text-primary dark:bg-primary/10">
-              <feature.icon />
-            </div>
-            <h3 className="mt-5 font-medium text-lg tracking-[-0.005em]">
-              {feature.title}
-            </h3>
-            <p className="mt-2 text-foreground/80">{feature.description}</p>
+        <div className="relative mt-12 overflow-hidden rounded-3xl bg-[color-mix(in_oklab,var(--foreground)_8%,var(--background))] px-4 pt-6 pb-40 sm:px-8 sm:pt-10 sm:pb-44 md:mt-16 lg:pt-12 lg:pb-24 dark:bg-card">
+          <Clouds />
 
+          <div className="relative mx-auto lg:max-w-[320px]">
             <div
-              className="absolute inset-0 -top-px z-0"
-              style={{
-                backgroundImage: `
-        linear-gradient(to right, var(--border) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--border) 1px, transparent 1px)
-      `,
-                backgroundSize: "20px 20px",
-                backgroundPosition: "0 0, 0 0",
-                maskImage: `
-          repeating-linear-gradient(
-              to right,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            repeating-linear-gradient(
-              to bottom,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            radial-gradient(ellipse 100% 80% at 100% 0%, #000 50%, transparent 100%)
-      `,
-                WebkitMaskImage: `
-    repeating-linear-gradient(
-              to right,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            repeating-linear-gradient(
-              to bottom,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            radial-gradient(ellipse 80% 80% at 100% 0%, #000 50%, transparent 90%)
-      `,
-                maskComposite: "intersect",
-                WebkitMaskComposite: "source-in",
-              }}
-            />
+              aria-label="A shared inbox on a phone. Mia is answering Harbor Coffee, with a private team note above the reply and buttons to mark it done or send it at 8:00."
+              className="pointer-events-none mx-auto h-[448px] max-w-[256px] select-none sm:h-auto sm:max-w-[320px]"
+              role="img"
+            >
+              <div className="w-[125%] origin-top-left scale-80 sm:w-auto sm:scale-100">
+                <Phone />
+              </div>
+            </div>
+
+            <ul className="mx-auto mt-9 grid max-w-2xl grid-cols-[repeat(auto-fit,minmax(max(7.5rem,40%),1fr))] gap-x-5 gap-y-6 px-1 sm:gap-x-8 sm:px-2 lg:m-0 lg:block lg:max-w-none lg:p-0">
+              {features.map(({ title, description, side, position }) => {
+                const isLeft = side === "left";
+
+                return (
+                  <li
+                    className={cn(
+                      "lg:absolute lg:w-48 xl:w-52",
+                      isLeft
+                        ? "lg:right-full lg:mr-[124px] lg:text-right"
+                        : "lg:left-full lg:ml-[124px]",
+                      position
+                    )}
+                    key={title}
+                  >
+                    <h3 className="font-medium text-base/6 tracking-[-0.01em] sm:text-lg/7">
+                      {title}
+                    </h3>
+                    <p className="mt-1 text-pretty text-foreground/75 text-sm/normal sm:text-[0.9375rem]/relaxed lg:text-balance">
+                      {description}
+                    </p>
+                    <PlanePointer
+                      className={cn(
+                        "absolute top-0 hidden lg:block",
+                        isLeft ? "left-full" : "right-full -scale-x-100"
+                      )}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-        ))}
+        </div>
       </div>
     </div>
   );

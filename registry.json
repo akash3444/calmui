@@ -5475,10 +5475,21 @@
       "name": "features-11",
       "type": "registry:block",
       "title": "Features 11",
-      "description": "A simple features block",
+      "description": "Team inbox features around a phone on a paper cloud sky",
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "src/registry/blocks/base/features-11/components/features.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-11/components/clouds.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-11/components/phone.tsx",
           "type": "registry:component"
         }
       ]
