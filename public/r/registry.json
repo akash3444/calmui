@@ -5456,10 +5456,17 @@
       "name": "features-10",
       "type": "registry:block",
       "title": "Features 10",
-      "description": "A simple features block",
+      "description": "Meeting app features under a large video call",
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "src/registry/blocks/base/features-10/components/features.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-10/components/call.tsx",
           "type": "registry:component"
         }
       ]

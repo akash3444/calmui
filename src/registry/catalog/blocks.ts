@@ -1856,10 +1856,15 @@ export const blocks = [
   {
     name: "features-10",
     title: "Features 10",
-    description: "A simple features block",
+    description: "Meeting app features under a large video call",
+    dependencies: ["lucide-react"],
     files: [
       {
         path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/call.tsx",
         type: "registry:component",
       },
     ],
