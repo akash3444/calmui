@@ -5568,6 +5568,26 @@
       ]
     },
     {
+      "name": "features-18",
+      "type": "registry:block",
+      "title": "Features 18",
+      "description": "Hiring app features with a list that switches a large preview",
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/base/features-18/components/features.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-18/components/screens.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "faq-07",
       "type": "registry:block",
       "title": "FAQ 07",

@@ -1967,6 +1967,25 @@ export const blocks = [
     preview: "components/features",
   },
   {
+    name: "features-18",
+    title: "Features 18",
+    description:
+      "Hiring app features with a list that switches a large preview",
+    dependencies: ["lucide-react", "@base-ui/react"],
+    files: [
+      {
+        path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/screens.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["features"],
+    preview: "components/features",
+  },
+  {
     name: "faq-07",
     title: "FAQ 07",
     description: "A simple FAQ block",
