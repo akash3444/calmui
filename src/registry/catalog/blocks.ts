@@ -1843,10 +1843,24 @@ export const blocks = [
   {
     name: "features-09",
     title: "Features 09",
-    description: "A simple features block",
+    description:
+      "Rental features under a messy notebook and three clear updates",
+    dependencies: ["lucide-react"],
     files: [
       {
         path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/handwriting.ts",
+        type: "registry:component",
+      },
+      {
+        path: "components/notebook.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/updates.tsx",
         type: "registry:component",
       },
     ],

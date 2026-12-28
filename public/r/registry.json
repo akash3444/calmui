@@ -5444,10 +5444,25 @@
       "name": "features-09",
       "type": "registry:block",
       "title": "Features 09",
-      "description": "A simple features block",
+      "description": "Rental features under a messy notebook and three clear updates",
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "src/registry/blocks/base/features-09/components/features.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-09/components/handwriting.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-09/components/notebook.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/blocks/base/features-09/components/updates.tsx",
           "type": "registry:component"
         }
       ]

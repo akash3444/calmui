@@ -272,9 +272,9 @@ export const blocks: RegistryBlock[] = [
   {
     name: "features-09",
     title: "Features 09",
-    description: "A simple features block",
+    description: "Rental features under a messy notebook and three clear updates",
     component: React.lazy(() => import("@/registry/blocks/base/features-09/components/features")),
-    files: [{ path: "components/features.tsx" }],
+    files: [{ path: "components/features.tsx" }, { path: "components/handwriting.ts" }, { path: "components/notebook.tsx" }, { path: "components/updates.tsx" }],
     categories: [categories.features],
   },
   {

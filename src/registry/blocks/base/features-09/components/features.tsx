@@ -1,92 +1,86 @@
-import {
-  ArrowUpRight,
-  Cable,
-  Code,
-  Contrast,
-  MonitorSmartphone,
-  SquareDashedMousePointer,
-  Zap,
-} from "lucide-react";
-import Link from "next/link";
-import { Button } from "@/registry/bases/base/ui/button";
+import { Notebook } from "./notebook";
+import { Updates } from "./updates";
+
+const comparison = [
+  {
+    title: "Before",
+    description: "A notebook only you can read.",
+    pictureLabel:
+      "A notebook page of messy rent notes with crossed out days and question marks",
+    Picture: Notebook,
+  },
+  {
+    title: "After",
+    description: "Every update comes to you.",
+    pictureLabel:
+      "Three updates: Theo paid rent, Paul fixed the sink, and Anna replied",
+    Picture: Updates,
+  },
+];
 
 const features = [
   {
-    title: "Blazing Fast Performance",
-    description:
-      "Optimized for speed with minimal loading times and instant interactions, ensuring a smooth experience across devices.",
-    icon: Zap,
+    title: "Rent that tracks itself",
+    description: "See who has paid and remind the rest with one tap.",
   },
   {
-    title: "Fully Customizable",
-    description:
-      "Tailor every component to match your brand or workflow — with built-in support for themes, layouts, and configurations.",
-    icon: SquareDashedMousePointer,
+    title: "Repairs without the calls",
+    description: "Tenants report it, you pick a time, and everyone knows.",
   },
   {
-    title: "Developer-Friendly",
-    description:
-      "Built with clean, modern code and best practices in mind, making it easy to integrate, extend, and scale.",
-    icon: Code,
-  },
-  {
-    title: "Responsive by Default",
-    description:
-      "Every component is designed to look great on all screen sizes — no extra work needed to make things mobile-friendly.",
-    icon: MonitorSmartphone,
-  },
-  {
-    title: "Accessible for Everyone",
-    description:
-      "Built with accessibility best practices in mind to ensure an inclusive experience for all users, regardless of ability.",
-    icon: Contrast,
-  },
-  {
-    title: "Seamless Integration",
-    description:
-      "Easily connect with your favorite tools, APIs, and services — whether it's authentication, databases, or third-party libraries.",
-    icon: Cable,
+    title: "One place to talk",
+    description: "Every message and receipt stays with the right home.",
   },
 ];
 
 const Features = () => {
   return (
-    <div className="mx-auto flex max-w-7xl flex-col px-6 py-20">
-      <h2 className="mx-auto max-w-3xl text-balance text-center font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
-        Built to just work
-      </h2>
-      <p className="mx-auto mt-4 max-w-2xl text-pretty text-center text-lg text-muted-foreground md:mt-5 md:text-xl">
-        Designed for speed, flexibility, and ease of use
-      </p>
+    <div className="px-6 py-20">
+      <div className="mx-auto w-full max-w-(--breakpoint-lg)">
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <h2 className="text-balance font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
+            Run your rentals without the mess
+          </h2>
+          <p className="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground md:mt-5 md:text-xl">
+            The rent, the repairs, and the messages, all in one place.
+          </p>
+        </div>
 
-      <div className="mt-20 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map((feature, index) => (
-          <div
-            className="rounded-xl border border-border/45 bg-muted/75 p-1 shadow-xs/3 dark:border-border/65"
-            key={index}
-          >
-            <div className="flex h-full flex-col rounded-lg border border-border/75 bg-card px-6 py-7 shadow-xs/1 dark:border-foreground/13">
-              <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted text-foreground">
-                  <feature.icon className="h-5 w-5" />
-                </div>
-                <h3 className="font-medium text-lg tracking-[-0.005em]">
-                  {feature.title}
-                </h3>
-              </div>
-              <p className="my-4 text-foreground/80">{feature.description}</p>
-
-              <Button
-                className="me-auto mt-2"
-                render={<Link href="#" target="_blank" />}
-                size="sm"
-                variant="secondary"
+        <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 md:gap-6">
+          {comparison.map(({ title, description, pictureLabel, Picture }) => (
+            <div
+              className="flex flex-col overflow-hidden rounded-3xl bg-muted px-6 pt-7 sm:px-8 lg:pt-9 dark:bg-card"
+              key={title}
+            >
+              <h3 className="font-medium text-2xl tracking-[-0.02em]">
+                {title}
+              </h3>
+              <p className="mt-1.5 text-pretty text-foreground/70 lg:text-lg">
+                {description}
+              </p>
+              <div
+                aria-label={pictureLabel}
+                className="pointer-events-none flex flex-1 select-none flex-col justify-end pt-7"
+                role="img"
               >
-                Learn more <ArrowUpRight />
-              </Button>
+                <Picture />
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+
+        <div className="mt-10 grid gap-8 px-1 md:mt-12 md:grid-cols-3 md:gap-6 lg:gap-10">
+          {features.map(({ title, description }) => (
+            <div key={title}>
+              <h3 className="text-balance font-medium text-lg tracking-[-0.01em]">
+                {title}
+              </h3>
+              <p className="mt-1.5 text-pretty text-muted-foreground">
+                {description}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
