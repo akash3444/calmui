@@ -1951,12 +1951,24 @@ export const blocks = [
   {
     name: "features-15",
     title: "Features 15",
-    description: "A contained features block with a call to action",
+    description:
+      "Clean energy features as quiet cards with crayon drawings that keep moving on hover",
     dependencies: ["lucide-react"],
-    registryDependencies: ["button"],
     files: [
       {
         path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/crayon-card.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/crayon-cards.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/crayon-drawings.tsx",
         type: "registry:component",
       },
     ],

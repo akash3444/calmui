@@ -1,84 +1,50 @@
-import {
-  ArrowRightIcon,
-  ChartPieIcon,
-  LayoutDashboardIcon,
-  LockIcon,
-  MessageCircleIcon,
-  RefreshCwIcon,
-  WorkflowIcon,
-} from "lucide-react";
-import { buttonVariants } from "@/registry/bases/base/ui/button";
+import { BatteryCharging, Sun, Waves, Wind } from "lucide-react";
+import type { CrayonCardContent } from "./crayon-card";
+import { CrayonCards } from "./crayon-cards";
 
-const features = [
+const sources: CrayonCardContent[] = [
   {
-    icon: LayoutDashboardIcon,
-    title: "Shared workspace",
-    description:
-      "Keep projects, documents, and conversations together in one place.",
+    title: "Solar",
+    description: "Panels that fit the roof you have.",
+    icon: <Sun aria-hidden="true" className="size-8 stroke-[1.4]" />,
+    drawing: "sun",
+    href: "#",
   },
   {
-    icon: WorkflowIcon,
-    title: "Flexible workflows",
-    description:
-      "Shape each process around the way your team already gets work done.",
+    title: "Wind",
+    description: "A share in a turbine near you.",
+    icon: <Wind aria-hidden="true" className="size-8 stroke-[1.4]" />,
+    drawing: "wind",
+    href: "#",
   },
   {
-    icon: MessageCircleIcon,
-    title: "Real-time collaboration",
-    description:
-      "Review ideas, share feedback, and make decisions without losing context.",
+    title: "Water",
+    description: "Steady power from local rivers.",
+    icon: <Waves aria-hidden="true" className="size-8 stroke-[1.4]" />,
+    drawing: "water",
+    href: "#",
   },
   {
-    icon: RefreshCwIcon,
-    title: "Automatic updates",
-    description:
-      "Keep everyone informed as plans, priorities, and responsibilities change.",
-  },
-  {
-    icon: ChartPieIcon,
-    title: "Progress insights",
-    description:
-      "See what is moving, what is blocked, and where your team needs support.",
-  },
-  {
-    icon: LockIcon,
-    title: "Secure by default",
-    description:
-      "Protect company work with role-based access and clear permissions.",
+    title: "Storage",
+    description: "Keep the extra for the evening.",
+    icon: (
+      <BatteryCharging aria-hidden="true" className="size-8 stroke-[1.4]" />
+    ),
+    drawing: "battery",
+    href: "#",
   },
 ];
 
-const Features = () => (
-  <section className="px-6 py-20 sm:py-28">
-    <div className="mx-auto max-w-(--breakpoint-lg) overflow-hidden rounded-3xl bg-muted p-7 sm:p-12">
-      <div className="flex flex-col gap-6 px-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 className="max-w-[18ch] text-balance font-medium text-4xl/[1.2] tracking-tight sm:text-5xl/[1.2]">
-            One place to plan, build, and ship.
-          </h2>
-        </div>
-        <a className={buttonVariants({ size: "lg" })} href="/features">
-          Explore platform
-          <ArrowRightIcon data-icon="inline-end" />
-        </a>
-      </div>
-      <div className="-mx-4 mt-12 -mb-4 grid gap-px overflow-hidden rounded-xl bg-border/50 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map((feature) => {
-          const Icon = feature.icon;
+const Features = () => {
+  return (
+    <div className="mx-auto max-w-(--breakpoint-xl) px-6 py-20 md:py-24">
+      <h2 className="max-w-2xl text-balance font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
+        Clean power for every kind of home
+      </h2>
 
-          return (
-            <article className="bg-background p-8" key={feature.title}>
-              <Icon aria-hidden="true" className="size-5" />
-              <h3 className="mt-8 font-semibold text-lg">{feature.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed">
-                {feature.description}
-              </p>
-            </article>
-          );
-        })}
-      </div>
+      <CrayonCards cards={sources} />
     </div>
-  </section>
-);
+  );
+};
 
 export default Features;

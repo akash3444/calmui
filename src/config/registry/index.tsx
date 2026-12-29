@@ -320,9 +320,9 @@ export const blocks: RegistryBlock[] = [
   {
     name: "features-15",
     title: "Features 15",
-    description: "A contained features block with a call to action",
+    description: "Clean energy features as quiet cards with crayon drawings that keep moving on hover",
     component: React.lazy(() => import("@/registry/blocks/base/features-15/components/features")),
-    files: [{ path: "components/features.tsx" }],
+    files: [{ path: "components/features.tsx" }, { path: "components/crayon-card.tsx" }, { path: "components/crayon-cards.tsx" }, { path: "components/crayon-drawings.tsx" }],
     categories: [categories.features],
   },
   {
