@@ -1910,10 +1910,27 @@ export const blocks = [
   {
     name: "features-12",
     title: "Features 12",
-    description: "A simple features block",
+    description:
+      "Backup features with grainy objects that turn to dust one by one, then again on hover",
     files: [
       {
         path: "components/features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/grain-features.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/grain-player.ts",
+        type: "registry:component",
+      },
+      {
+        path: "components/grain-shader.ts",
+        type: "registry:component",
+      },
+      {
+        path: "components/breeze.ts",
         type: "registry:component",
       },
     ],

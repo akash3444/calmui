@@ -1,121 +1,35 @@
-import {
-  ArrowUpRightIcon,
-  BinocularsIcon,
-  CogIcon,
-  ShieldCheckIcon,
-} from "lucide-react";
-import { Button } from "@/registry/bases/base/ui/button";
+import { type GrainFeature, GrainFeatures } from "./grain-features";
 
-const plusPoints = [
+const features: GrainFeature[] = [
   {
-    icon: ShieldCheckIcon,
-    title: "Real-Time Protection",
-    description:
-      "Stay alert with instant notifications and smart security monitoring.",
+    drawing: "drives",
+    title: "Saved as you go",
+    description: "Every photo and file is copied the moment it changes.",
   },
   {
-    icon: CogIcon,
-    title: "Smart & Simple Setup",
-    description: "Install easily in minutes with no complex tools or wiring.",
+    drawing: "lock",
+    title: "Locked to everyone else",
+    description: "Only you hold the key. We couldn’t look if we tried.",
   },
   {
-    icon: BinocularsIcon,
-    title: "Peace of Mind Anywhere",
-    description: "Monitor and control your home from anywhere, anytime.",
+    drawing: "clock",
+    title: "Turn back the clock",
+    description: "Bring back any file the way it was last Tuesday.",
   },
 ];
 
-export default function Features() {
+const Features = () => {
   return (
-    <div
-      className="mx-auto max-w-(--breakpoint-xl) px-6 py-24 text-center"
-      id="why-choose-us"
-    >
-      <strong className="font-medium text-muted-foreground text-sm uppercase tracking-wide">
-        Why Choose Us
-      </strong>
-      <h2 className="mx-auto mt-5 max-w-3xl text-balance font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
-        Pioneering smart assistants for two decades
-      </h2>
-      <p className="mx-auto mt-4 max-w-2xl text-pretty text-lg text-muted-foreground md:mt-5 md:text-xl">
-        We are constantly always keep pace with the time.
-      </p>
+    <div className="overflow-hidden px-6 py-20 md:py-24">
+      <div className="mx-auto w-full max-w-(--breakpoint-lg)">
+        <h2 className="mx-auto max-w-2xl text-balance text-center font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
+          Lose the laptop, keep everything on it
+        </h2>
 
-      <div className="mt-16 flex flex-wrap justify-center gap-4">
-        {plusPoints.map((plusPoint) => (
-          <div
-            className="relative w-full overflow-hidden rounded-lg border bg-linear-to-b from-foreground/3 px-6 py-10 sm:max-w-xs"
-            key={plusPoint.title}
-          >
-            <BackgroundPattern />
-
-            <div className="isolate flex flex-col items-center gap-2">
-              <plusPoint.icon className="size-14 stroke-[1.5px] text-foreground" />
-              <h3 className="mt-8 font-medium text-xl tracking-[-0.005em]">
-                {plusPoint.title}
-              </h3>
-              <p className="text-balance text-base text-muted-foreground">
-                {plusPoint.description}
-              </p>
-              <Button className="mt-6" variant="outline">
-                Learn More <ArrowUpRightIcon />
-              </Button>
-            </div>
-          </div>
-        ))}
+        <GrainFeatures features={features} />
       </div>
     </div>
   );
-}
+};
 
-function BackgroundPattern() {
-  return (
-    <div
-      className="absolute inset-0 -top-px -left-px"
-      style={{
-        backgroundImage: `
-        linear-gradient(to right, var(--border) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--border) 1px, transparent 1px)
-      `,
-        backgroundSize: "20px 20px",
-        backgroundPosition: "0 0, 0 0",
-        maskImage: `
-        repeating-linear-gradient(
-              to right,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            repeating-linear-gradient(
-              to bottom,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%)
-      `,
-        WebkitMaskImage: `
- repeating-linear-gradient(
-              to right,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            repeating-linear-gradient(
-              to bottom,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%)
-      `,
-        maskComposite: "intersect",
-        WebkitMaskComposite: "source-in",
-      }}
-    />
-  );
-}
+export default Features;

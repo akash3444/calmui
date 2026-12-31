@@ -296,9 +296,9 @@ export const blocks: RegistryBlock[] = [
   {
     name: "features-12",
     title: "Features 12",
-    description: "A simple features block",
+    description: "Backup features with grainy objects that turn to dust one by one, then again on hover",
     component: React.lazy(() => import("@/registry/blocks/base/features-12/components/features")),
-    files: [{ path: "components/features.tsx" }],
+    files: [{ path: "components/features.tsx" }, { path: "components/grain-features.tsx" }, { path: "components/grain-player.ts" }, { path: "components/grain-shader.ts" }, { path: "components/breeze.ts" }],
     categories: [categories.features],
   },
   {
