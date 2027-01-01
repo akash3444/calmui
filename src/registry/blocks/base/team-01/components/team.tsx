@@ -2,52 +2,44 @@ import Image from "next/image";
 
 const teamMembers = [
   {
-    name: "John Doe",
+    name: "Amara Okafor",
     title: "Founder & CEO",
-    imageUrl:
-      "https://images.pexels.com/photos/3785079/pexels-photo-3785079.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/amara.webp",
   },
   {
-    name: "Jane Doe",
+    name: "Lucas Berg",
     title: "Engineering Manager",
-    imageUrl:
-      "https://images.pexels.com/photos/1520760/pexels-photo-1520760.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/lucas.webp",
   },
   {
-    name: "Bob Smith",
+    name: "Lin Chen",
     title: "Product Manager",
-    imageUrl:
-      "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/lin.webp",
   },
   {
-    name: "Peter Johnson",
+    name: "Noah Rossi",
     title: "Frontend Developer",
-    imageUrl:
-      "https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/noah.webp",
   },
   {
-    name: "David Lee",
+    name: "Leila Haddad",
     title: "Backend Developer",
-    imageUrl:
-      "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/leila.webp",
   },
   {
-    name: "Sarah Williams",
+    name: "Kenji Tanaka",
     title: "Product Designer",
-    imageUrl:
-      "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/kenji.webp",
   },
   {
-    name: "Michael Brown",
+    name: "Mia Larsen",
     title: "UX Researcher",
-    imageUrl:
-      "https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/mia.webp",
   },
   {
-    name: "Elizabeth Johnson",
+    name: "Theo Bennett",
     title: "Customer Success",
-    imageUrl:
-      "https://images.pexels.com/photos/2613260/pexels-photo-2613260.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/theo.webp",
   },
 ];
 

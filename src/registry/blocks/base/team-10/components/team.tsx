@@ -14,43 +14,43 @@ import {
 
 const teamMembers = [
   {
-    name: "Liam Martinez",
-    image: "https://mockmind-api.uifaces.co/content/human/80.jpg",
+    name: "Amara Okafor",
+    image: "https://calmui.dev/images/avatars/large/amara.webp",
     role: "Chief Executive Officer",
   },
   {
-    name: "Ava Thompson",
-    image: "https://mockmind-api.uifaces.co/content/human/97.jpg",
+    name: "Lucas Berg",
+    image: "https://calmui.dev/images/avatars/large/lucas.webp",
     role: "Chief Technology Officer",
   },
   {
-    name: "Sophia Patel",
-    image: "https://mockmind-api.uifaces.co/content/human/113.jpg",
+    name: "Lin Chen",
+    image: "https://calmui.dev/images/avatars/large/lin.webp",
     role: "Head of Design",
   },
   {
-    name: "Noah Chen",
-    image: "https://mockmind-api.uifaces.co/content/human/104.jpg",
+    name: "Noah Rossi",
+    image: "https://calmui.dev/images/avatars/large/noah.webp",
     role: "Product Manager",
   },
   {
-    name: "Emma Garcia",
-    image: "https://mockmind-api.uifaces.co/content/human/116.jpg",
+    name: "Leila Haddad",
+    image: "https://calmui.dev/images/avatars/large/leila.webp",
     role: "Software Engineer",
   },
   {
-    name: "Ethan Kim",
-    image: "https://mockmind-api.uifaces.co/content/human/112.jpg",
+    name: "Kenji Tanaka",
+    image: "https://calmui.dev/images/avatars/large/kenji.webp",
     role: "DevOps Engineer",
   },
   {
-    name: "Mia Johnson",
-    image: "https://mockmind-api.uifaces.co/content/human/111.jpg",
+    name: "Mia Larsen",
+    image: "https://calmui.dev/images/avatars/large/mia.webp",
     role: "Marketing Lead",
   },
   {
-    name: "Oliver Singh",
-    image: "https://mockmind-api.uifaces.co/content/human/90.jpg",
+    name: "Theo Bennett",
+    image: "https://calmui.dev/images/avatars/large/theo.webp",
     role: "Customer Success Manager",
   },
 ];

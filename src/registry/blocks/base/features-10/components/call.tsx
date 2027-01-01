@@ -15,7 +15,7 @@ const Person = ({ name }: { name: string }) => (
       className="size-full object-cover"
       height={560}
       loading="lazy"
-      src={`/images/avatars/large/${name.toLowerCase()}.webp`}
+      src={`https://calmui.dev/images/avatars/large/${name.toLowerCase()}.webp`}
       width={560}
     />
     <span className="absolute bottom-2.5 left-2.5 rounded-full bg-black/55 px-2.5 py-1 font-medium text-white text-xs">

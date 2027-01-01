@@ -4,60 +4,52 @@ import { Button } from "@/registry/bases/base/ui/button";
 
 const teamMembers = [
   {
-    name: "John Doe",
+    name: "Amara Okafor",
     title: "Founder & CEO",
     bio: "Former co-founder of Opendoor. Early staff at Spotify and Clearbit.",
-    imageUrl:
-      "https://images.pexels.com/photos/3785079/pexels-photo-3785079.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/large/amara.webp",
   },
   {
-    name: "Jane Doe",
+    name: "Lucas Berg",
     title: "Engineering Manager",
     bio: "Lead engineering teams at Figma, Pitch, and Protocol Labs.",
-    imageUrl:
-      "https://images.pexels.com/photos/1520760/pexels-photo-1520760.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/large/lucas.webp",
   },
   {
-    name: "Bob Smith",
+    name: "Lin Chen",
     title: "Product Manager",
     bio: "Former PM for Linear, Lambda School, and On Deck.",
-    imageUrl:
-      "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/large/lin.webp",
   },
   {
-    name: "Peter Johnson",
+    name: "Noah Rossi",
     title: "Frontend Developer",
     bio: "Former frontend dev for Linear, Coinbase, and Postscript.",
-    imageUrl:
-      "https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/large/noah.webp",
   },
   {
-    name: "David Lee",
+    name: "Leila Haddad",
     title: "Backend Developer",
     bio: "Lead backend dev at Clearbit. Former Clearbit and Loom.",
-    imageUrl:
-      "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/large/leila.webp",
   },
   {
-    name: "Sarah Williams",
+    name: "Kenji Tanaka",
     title: "Product Designer",
     bio: "Founding design team at Figma. Former Pleo, Stripe, and Tile.",
-    imageUrl:
-      "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/large/kenji.webp",
   },
   {
-    name: "Michael Brown",
+    name: "Mia Larsen",
     title: "UX Researcher",
     bio: "Lead user research for Slack. Contractor for Netflix and Udacity.",
-    imageUrl:
-      "https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/large/mia.webp",
   },
   {
-    name: "Elizabeth Johnson",
+    name: "Theo Bennett",
     title: "Customer Success",
     bio: "Lead CX at Wealthsimple. Former PagerDuty and Sqreen.",
-    imageUrl:
-      "https://images.pexels.com/photos/2613260/pexels-photo-2613260.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/large/theo.webp",
   },
 ];
 
@@ -118,9 +110,9 @@ const Team = () => {
             <Image
               alt={member.name}
               className="aspect-square w-full rounded-lg bg-secondary object-cover"
-              height={600}
+              height={560}
               src={member.imageUrl}
-              width={600}
+              width={560}
             />
             <h3 className="mt-4 font-medium text-lg">{member.name}</h3>
             <p className="text-muted-foreground text-sm">{member.title}</p>

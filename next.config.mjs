@@ -57,6 +57,9 @@ const nextConfig = {
         hostname: "images.pexels.com",
       },
       {
+        hostname: "calmui.dev",
+      },
+      {
         hostname: "github.com",
       },
       {

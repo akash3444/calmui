@@ -4,60 +4,52 @@ import { Button } from "@/registry/bases/base/ui/button";
 
 const teamMembers = [
   {
-    name: "John Doe",
+    name: "Amara Okafor",
     title: "Founder & CEO",
     bio: "Former founder of Opendoor. Early staff at Spotify.",
-    imageUrl:
-      "https://images.pexels.com/photos/3785079/pexels-photo-3785079.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/amara.webp",
   },
   {
-    name: "Jane Doe",
+    name: "Lucas Berg",
     title: "Engineering Manager",
     bio: "Lead engineering teams at Figma and Protocol Labs.",
-    imageUrl:
-      "https://images.pexels.com/photos/1520760/pexels-photo-1520760.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/lucas.webp",
   },
   {
-    name: "Bob Smith",
+    name: "Lin Chen",
     title: "Product Manager",
     bio: "Former PM for Linear, Lambda School, and On Deck.",
-    imageUrl:
-      "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/lin.webp",
   },
   {
-    name: "Peter Johnson",
+    name: "Noah Rossi",
     title: "Frontend Developer",
     bio: "Former frontend dev for Linear, Coinbase, and Postscript.",
-    imageUrl:
-      "https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/noah.webp",
   },
   {
-    name: "David Lee",
+    name: "Leila Haddad",
     title: "Backend Developer",
     bio: "Lead backend dev at Clearbit. Former Clearbit and Loom.",
-    imageUrl:
-      "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/leila.webp",
   },
   {
-    name: "Sarah Williams",
+    name: "Kenji Tanaka",
     title: "Product Designer",
     bio: "Founding design team at Figma. Former Pleo and Stripe.",
-    imageUrl:
-      "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/kenji.webp",
   },
   {
-    name: "Michael Brown",
+    name: "Mia Larsen",
     title: "UX Researcher",
     bio: "Lead user research for Slack. Contractor for Netflix.",
-    imageUrl:
-      "https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/mia.webp",
   },
   {
-    name: "Elizabeth Johnson",
+    name: "Theo Bennett",
     title: "Customer Success",
     bio: "Lead CX at Wealthsimple. Former PagerDuty.",
-    imageUrl:
-      "https://images.pexels.com/photos/2613260/pexels-photo-2613260.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imageUrl: "https://calmui.dev/images/avatars/theo.webp",
   },
 ];
 
