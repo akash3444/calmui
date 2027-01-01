@@ -52,16 +52,19 @@ const Team = () => {
       </p>
 
       <div className="mt-12 grid grid-cols-1 gap-8 max-sm:justify-center sm:mt-18 sm:grid-cols-2 sm:gap-10 md:grid-cols-3 lg:grid-cols-4">
-        {teamMembers.map((member, index) => (
+        {teamMembers.map((member) => (
           <div
             className="relative flex items-center gap-x-6 gap-y-10"
-            key={index}
+            key={member.name}
           >
             <div className="aspect-square overflow-hidden rounded-lg sm:aspect-4/5">
               <img
                 alt={member.name}
                 className="size-full object-cover object-top"
+                height={1024}
+                loading="lazy"
                 src={member.image}
+                width={1024}
               />
             </div>
             <div className="absolute right-0 bottom-0 left-0 isolate overflow-hidden rounded-b-lg bg-linear-to-t from-foreground/90 via-foreground/80 p-4 pt-16">

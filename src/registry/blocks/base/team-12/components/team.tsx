@@ -60,19 +60,20 @@ const Team = () => {
       </p>
 
       <div className="mt-12 grid grid-cols-1 border border-e-0 border-b-0 max-sm:justify-center sm:mt-18 sm:grid-cols-2 lg:grid-cols-3">
-        {teamMembers.map((member, index) => (
+        {teamMembers.map((member) => (
           <div
             className={cn("flex items-center gap-6 border-e border-b p-4", {
               "bg-[repeating-linear-gradient(315deg,color-mix(in_srgb,var(--muted),transparent_50%)_0,color-mix(in_srgb,var(--muted),transparent_50%)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] bg-fixed":
                 member.isPlaceholder,
             })}
-            key={index}
+            key={member.name}
           >
             <div className="aspect-square w-20 shrink-0 overflow-hidden rounded bg-foreground/10 dark:bg-muted/75">
               {member.isPlaceholder ? null : (
                 <img
                   alt={member.name}
                   height={80}
+                  loading="lazy"
                   src={member.image}
                   width={80}
                 />

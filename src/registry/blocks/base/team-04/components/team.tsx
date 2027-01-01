@@ -1,4 +1,3 @@
-import { DribbbleIcon, TwitchIcon, TwitterIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/registry/bases/base/ui/button";
@@ -62,23 +61,52 @@ const teamMembers = [
   },
 ];
 
+const socialLinks = [
+  {
+    name: "Twitter",
+    href: "#",
+    icon: (
+      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+    ),
+  },
+  {
+    name: "Dribbble",
+    href: "#",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="10" />
+        <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
+        <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
+        <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" />
+      </>
+    ),
+  },
+  {
+    name: "Twitch",
+    href: "#",
+    icon: <path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-10 9V7m5 4V7" />,
+  },
+];
+
 const Team = () => {
   return (
     <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col justify-center gap-16 px-6 py-20 lg:px-8">
       <div className="mx-auto max-w-2xl text-center">
-        <b className="text-center font-medium text-muted-foreground text-sm uppercase">
+        <b className="text-center font-medium text-muted-foreground text-sm uppercase tracking-wider">
           We&apos;re hiring!
         </b>
-        <h2 className="mt-3 font-medium text-4xl tracking-tight sm:text-[2.75rem]">
+        <h2 className="mt-3 text-balance font-medium text-4xl tracking-tight sm:text-[2.75rem]">
           Team behind the product
         </h2>
         <p className="mt-4 text-pretty text-base text-muted-foreground sm:text-xl">
           Our philosophy is simple — hire a team of diverse, passionate people
-          and foster a culture that empowers you to do you best work.
+          and foster a culture that empowers you to do your best work.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row-reverse sm:justify-center">
-          <Button size="lg">Open Positions</Button>
-          <Button size="lg" variant="outline">
+          <Button className="pointer-coarse:h-11" size="lg">
+            Open Positions
+          </Button>
+          <Button className="pointer-coarse:h-11" size="lg" variant="outline">
             About Us
           </Button>
         </div>
@@ -98,18 +126,32 @@ const Team = () => {
               width={120}
             />
             <h3 className="mt-5 font-medium text-lg">{member.name}</h3>
-            <p className="text-muted-foreground text-sm">{member.title}</p>
+            <p className="text-foreground/60 text-sm">{member.title}</p>
             <p className="mt-3 mb-6 text-pretty">{member.bio}</p>
-            <div className="mt-auto flex items-center gap-4">
-              <Link href="#" target="_blank">
-                <TwitterIcon className="h-5 w-5 stroke-muted-foreground" />
-              </Link>
-              <Link href="#" target="_blank">
-                <DribbbleIcon className="h-5 w-5 stroke-muted-foreground" />
-              </Link>
-              <Link href="#" target="_blank">
-                <TwitchIcon className="h-5 w-5 stroke-muted-foreground" />
-              </Link>
+            <div className="mt-auto flex items-center gap-6">
+              {socialLinks.map((social) => (
+                <Link
+                  aria-label={`${member.name} on ${social.name}`}
+                  className="relative after:absolute after:-inset-3 after:content-['']"
+                  href={social.href}
+                  key={social.name}
+                  target="_blank"
+                >
+                  <svg
+                    aria-hidden="true"
+                    className="h-5 w-5 stroke-muted-foreground"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    {social.icon}
+                  </svg>
+                </Link>
+              ))}
             </div>
           </div>
         ))}

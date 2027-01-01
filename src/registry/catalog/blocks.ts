@@ -1000,7 +1000,6 @@ export const blocks = [
     name: "team-03",
     title: "Team 03",
     description: "A simple team block",
-    dependencies: ["lucide-react"],
     registryDependencies: ["button"],
     files: [
       {
@@ -1015,7 +1014,6 @@ export const blocks = [
     name: "team-04",
     title: "Team 04",
     description: "A simple team block",
-    dependencies: ["lucide-react"],
     registryDependencies: ["button"],
     files: [
       {
@@ -1030,7 +1028,6 @@ export const blocks = [
     name: "team-05",
     title: "Team 05",
     description: "A simple team block",
-    dependencies: ["lucide-react"],
     registryDependencies: ["button"],
     files: [
       {
@@ -2642,6 +2639,7 @@ export const blocks = [
     name: "team-10",
     title: "Team 10",
     description: "A simple team block",
+    registryDependencies: ["carousel"],
     files: [
       {
         path: "components/team.tsx",
