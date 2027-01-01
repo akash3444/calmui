@@ -52,10 +52,16 @@ const Team = () => {
       </p>
 
       <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
-        {teamMembers.map((member, index) => (
-          <div key={index}>
+        {teamMembers.map((member) => (
+          <div key={member.name}>
             <div className="aspect-square overflow-hidden rounded-lg">
-              <img alt={member.name} src={member.image} />
+              <img
+                alt={member.name}
+                height={1024}
+                loading="lazy"
+                src={member.image}
+                width={1024}
+              />
             </div>
             <p className="mt-4 font-medium text-lg">{member.name}</p>
             <p className="text-muted-foreground">{member.role}</p>

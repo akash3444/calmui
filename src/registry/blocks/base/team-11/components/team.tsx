@@ -52,10 +52,16 @@ const Team = () => {
       </p>
 
       <div className="mt-12 grid grid-cols-1 gap-10 max-sm:justify-center sm:mt-18 sm:grid-cols-2 lg:grid-cols-3">
-        {teamMembers.map((member, index) => (
-          <div className="flex items-center gap-x-6 gap-y-10" key={index}>
+        {teamMembers.map((member) => (
+          <div className="flex items-center gap-x-6 gap-y-10" key={member.name}>
             <div className="aspect-square w-20 shrink-0 overflow-hidden rounded-lg">
-              <img alt={member.name} src={member.image} />
+              <img
+                alt={member.name}
+                height={80}
+                loading="lazy"
+                src={member.image}
+                width={80}
+              />
             </div>
             <div>
               <p className="font-medium text-lg">{member.name}</p>
