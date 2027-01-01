@@ -1445,7 +1445,7 @@ export const blocks: RegistryBlock[] = [
   {
     name: "blog-01",
     title: "Blog 01",
-    description: "A simple blog post list",
+    description: "Recipe blog with one large post beside four smaller ones",
     component: React.lazy(() => import("@/registry/blocks/base/blog-01/components/blog")),
     files: [{ path: "components/blog.tsx" }],
     categories: [categories.blog],
@@ -1453,7 +1453,7 @@ export const blocks: RegistryBlock[] = [
   {
     name: "blog-02",
     title: "Blog 02",
-    description: "A simple blog post list",
+    description: "Dog advice blog as a grid of six posts with large photos",
     component: React.lazy(() => import("@/registry/blocks/base/blog-02/components/blog")),
     files: [{ path: "components/blog.tsx" }],
     categories: [categories.blog],
@@ -1461,24 +1461,8 @@ export const blocks: RegistryBlock[] = [
   {
     name: "blog-03",
     title: "Blog 03",
-    description: "A simple blog post list",
+    description: "Cabin stories as a row of tall photos that scrolls sideways",
     component: React.lazy(() => import("@/registry/blocks/base/blog-03/components/blog")),
-    files: [{ path: "components/blog.tsx" }],
-    categories: [categories.blog],
-  },
-  {
-    name: "blog-04",
-    title: "Blog 04",
-    description: "A simple blog block",
-    component: React.lazy(() => import("@/registry/blocks/base/blog-04/components/blog")),
-    files: [{ path: "components/blog.tsx" }],
-    categories: [categories.blog],
-  },
-  {
-    name: "blog-05",
-    title: "Blog 05",
-    description: "A simple blog block",
-    component: React.lazy(() => import("@/registry/blocks/base/blog-05/components/blog")),
     files: [{ path: "components/blog.tsx" }],
     categories: [categories.blog],
   },

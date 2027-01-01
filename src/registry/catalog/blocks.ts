@@ -5,44 +5,28 @@ export const blocks = [
   {
     name: "blog-01",
     title: "Blog 01",
-    description: "A simple blog post list",
-    registryDependencies: ["badge", "card", "select"],
-    files: [
-      {
-        path: "components/blog.tsx",
-        type: "registry:component",
-      },
-    ],
+    description: "Recipe blog with one large post beside four smaller ones",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button"],
+    files: [{ path: "components/blog.tsx", type: "registry:component" }],
     categories: ["blog"],
     preview: "components/blog",
   },
   {
     name: "blog-02",
     title: "Blog 02",
-    description: "A simple blog post list",
-    dependencies: ["lucide-react"],
-    registryDependencies: ["badge", "button", "card", "select"],
-    files: [
-      {
-        path: "components/blog.tsx",
-        type: "registry:component",
-      },
-    ],
+    description: "Dog advice blog as a grid of six posts with large photos",
+    files: [{ path: "components/blog.tsx", type: "registry:component" }],
     categories: ["blog"],
     preview: "components/blog",
   },
   {
     name: "blog-03",
     title: "Blog 03",
-    description: "A simple blog post list",
+    description: "Cabin stories as a row of tall photos that scrolls sideways",
     dependencies: ["lucide-react"],
-    registryDependencies: ["badge", "card"],
-    files: [
-      {
-        path: "components/blog.tsx",
-        type: "registry:component",
-      },
-    ],
+    registryDependencies: ["button"],
+    files: [{ path: "components/blog.tsx", type: "registry:component" }],
     categories: ["blog"],
     preview: "components/blog",
   },
@@ -2758,32 +2742,6 @@ export const blocks = [
     ],
     categories: ["testimonials"],
     preview: "components/testimonials",
-  },
-  {
-    name: "blog-04",
-    title: "Blog 04",
-    description: "A simple blog block",
-    files: [
-      {
-        path: "components/blog.tsx",
-        type: "registry:component",
-      },
-    ],
-    categories: ["blog"],
-    preview: "components/blog",
-  },
-  {
-    name: "blog-05",
-    title: "Blog 05",
-    description: "A simple blog block",
-    files: [
-      {
-        path: "components/blog.tsx",
-        type: "registry:component",
-      },
-    ],
-    categories: ["blog"],
-    preview: "components/blog",
   },
   {
     name: "not-found-01",

@@ -1,198 +1,226 @@
-import {
-  Bike,
-  BookHeart,
-  Calendar,
-  ClockIcon,
-  Cpu,
-  FlaskRound,
-  HeartPulse,
-  House,
-} from "lucide-react";
+"use client";
+
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
-import { Badge } from "@/registry/bases/base/ui/badge";
-import { Card, CardContent } from "@/registry/bases/base/ui/card";
+import Link from "next/link";
+import {
+  type FocusEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { Button } from "@/registry/bases/base/ui/button";
 
-const blogPosts = [
+const EAGER_PHOTO_COUNT = 4;
+const EDGE_TOLERANCE = 8;
+const SCROLL_SETTLE_MS = 150;
+
+const photo = (id: number) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900&h=1200&fit=crop`;
+
+const stays = [
   {
-    category: "Travel",
-    title: "A quiet weekend spent on the northern coast",
-    description:
-      "A three-day route through fishing villages, cliffside walks, and family-run guesthouses, with plenty of time left for a long lunch by the harbor.",
-    readTime: "5 min read",
-    date: "Sep 12, 2026",
-    image:
-      "https://cdn.pixabay.com/photo/2021/08/27/18/50/water-6579313_1280.jpg",
+    title: "A grass roof, a fjord, and nobody else",
+    nights: "Three nights by the water",
+    image: photo(2_581_922),
   },
   {
-    category: "Culture",
-    title: "Why small seaside towns are opening new public spaces",
-    description:
-      "Local councils are turning empty waterfront lots into parks, markets, and gathering places that residents can use throughout the year.",
-    readTime: "8 min read",
-    date: "Sep 10, 2026",
-    image:
-      "https://cdn.pixabay.com/photo/2020/02/13/06/49/seascape-4844697_1280.jpg",
+    title: "Snowed in, and happy about it",
+    nights: "A long weekend in the forest",
+    image: photo(754_268),
   },
   {
-    category: "Science",
-    title: "What marine researchers are learning from warmer oceans",
-    description:
-      "New buoy data is helping researchers track how rising temperatures change coastal ecosystems and the communities that depend on them.",
-    readTime: "6 min read",
-    date: "Sep 8, 2026",
-    image:
-      "https://cdn.pixabay.com/photo/2021/08/13/12/51/sea-6543041_1280.jpg",
+    title: "Breakfast outside with our coats on",
+    nights: "Four nights in the hills",
+    image: photo(2_360_673),
   },
   {
-    category: "Wellness",
-    title: "Seven small daily habits that make mornings less rushed",
-    description:
-      "A calmer start does not require a strict routine. These practical habits take only a few minutes to prepare the night before.",
-    readTime: "10 min read",
-    date: "Sep 5, 2026",
-    image:
-      "https://cdn.pixabay.com/photo/2017/06/22/20/24/dewdrops-2432391_1280.jpg",
+    title: "Waiting for dark on the dunes",
+    nights: "Two nights by the sea",
+    image: photo(731_082),
   },
   {
-    category: "Home",
-    title: "How to grow a thriving balcony garden that lasts all summer",
-    description:
-      "The right pots, soil, and watering schedule can keep herbs and flowers healthy through the hottest weeks of the year.",
-    readTime: "12 min read",
-    date: "Sep 3, 2026",
-    image:
-      "https://cdn.pixabay.com/photo/2013/07/21/13/00/rose-165819_1280.jpg",
+    title: "A log house with no phone signal",
+    nights: "Five nights in the woods",
+    image: photo(803_975),
   },
   {
-    category: "Travel",
-    title: "The remote mountain villages bringing old trails back to life",
-    description:
-      "Residents are restoring footpaths that once connected farms, schools, and neighboring valleys, creating new reasons for visitors to stay longer.",
-    readTime: "7 min read",
-    date: "Sep 1, 2026",
-    image:
-      "https://cdn.pixabay.com/photo/2021/08/12/10/38/mountains-6540497_1280.jpg",
-  },
-  {
-    category: "Science",
-    title: "Inside the small university labs building cleaner batteries",
-    description:
-      "University teams are testing cheaper materials that could make energy storage easier to produce, repair, and recycle at scale.",
-    readTime: "9 min read",
-    date: "Aug 30, 2026",
-    image:
-      "https://cdn.pixabay.com/photo/2016/03/27/18/54/technology-1283624_1280.jpg",
-  },
-  {
-    category: "Culture",
-    title: "The local photographers documenting everyday city life",
-    description:
-      "A new generation of photographers is building an archive of ordinary streets, familiar faces, and routines that rarely make the news.",
-    readTime: "11 min read",
-    date: "Aug 28, 2026",
-    image:
-      "https://cdn.pixabay.com/photo/2017/08/30/12/45/girl-2696947_1280.jpg",
+    title: "White walls, open windows, warm evenings",
+    nights: "A week in the south",
+    image: photo(1_115_804),
   },
 ];
 
-const categories = [
-  {
-    name: "Travel",
-    totalPosts: 18,
-    icon: Bike,
-  },
-  {
-    name: "Culture",
-    totalPosts: 12,
-    icon: BookHeart,
-  },
-  {
-    name: "Science",
-    totalPosts: 9,
-    icon: FlaskRound,
-  },
-  {
-    name: "Wellness",
-    totalPosts: 14,
-    icon: HeartPulse,
-  },
-  {
-    name: "Home",
-    totalPosts: 11,
-    icon: House,
-  },
-  {
-    name: "Technology",
-    totalPosts: 16,
-    icon: Cpu,
-  },
-];
+const getStops = (track: HTMLUListElement) => {
+  const cards = Array.from(track.children) as HTMLElement[];
+  return cards.map((card) => card.offsetLeft - cards[0].offsetLeft);
+};
 
 const Blog = () => {
-  return (
-    <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col items-start gap-12 px-6 py-10 lg:flex-row lg:py-16 xl:px-0">
-      <div>
-        <div className="space-y-12">
-          {blogPosts.map((post) => (
-            <Card
-              className="flex flex-col overflow-hidden rounded-xl border-none bg-muted/70 py-1 ps-1 shadow-none ring-border/50 sm:flex-row sm:items-center"
-              key={post.title}
-            >
-              <div className="relative aspect-video shrink-0 grow overflow-hidden rounded-lg sm:aspect-square sm:w-56">
-                <Image
-                  alt={post.title}
-                  className="object-cover"
-                  fill
-                  sizes="(max-width: 640px) 100vw, 224px"
-                  src={post.image}
-                />
-              </div>
-              <CardContent className="flex flex-col px-0 py-0 sm:ps-4 sm:pe-6">
-                <div className="flex items-center gap-6">
-                  <Badge className="shadow-none" variant="secondary">
-                    {post.category}
-                  </Badge>
-                </div>
+  const trackRef = useRef<HTMLUListElement>(null);
+  const targetRef = useRef<number | null>(null);
+  const settleTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [edges, setEdges] = useState({ start: true, end: false });
 
-                <h3 className="mt-4 text-pretty font-medium text-[1.5rem] tracking-tight">
-                  {post.title}
-                </h3>
-                <p className="mt-2 line-clamp-3 text-ellipsis text-muted-foreground">
-                  {post.description}
-                </p>
-                <div className="mt-4 flex items-center gap-6 font-medium text-muted-foreground text-sm">
-                  <div className="flex items-center gap-2">
-                    <ClockIcon className="h-4 w-4" /> {post.readTime}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4" /> {post.date}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+  const updateEdges = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) {
+      return;
+    }
+    const start = track.scrollLeft < EDGE_TOLERANCE;
+    const end =
+      track.scrollLeft > track.scrollWidth - track.clientWidth - EDGE_TOLERANCE;
+    setEdges((current) =>
+      current.start === start && current.end === end ? current : { start, end }
+    );
+  }, []);
+
+  useEffect(() => {
+    updateEdges();
+    window.addEventListener("resize", updateEdges);
+    return () => {
+      window.removeEventListener("resize", updateEdges);
+      clearTimeout(settleTimerRef.current);
+    };
+  }, [updateEdges]);
+
+  const clearTargetOnceSettled = () => {
+    clearTimeout(settleTimerRef.current);
+    settleTimerRef.current = setTimeout(() => {
+      targetRef.current = null;
+    }, SCROLL_SETTLE_MS);
+  };
+
+  const handleScroll = () => {
+    updateEdges();
+    clearTargetOnceSettled();
+  };
+
+  const scrollTrackTo = (track: HTMLUListElement, stop: number) => {
+    const left = Math.min(stop, track.scrollWidth - track.clientWidth);
+    targetRef.current = left;
+    track.scrollTo({ left });
+    clearTargetOnceSettled();
+  };
+
+  const scrollByCard = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    if (!track) {
+      return;
+    }
+    const stops = getStops(track);
+    const from = targetRef.current ?? track.scrollLeft;
+    const nextStop =
+      direction === 1
+        ? stops.find((stop) => stop > from + EDGE_TOLERANCE)
+        : stops.filter((stop) => stop < from - EDGE_TOLERANCE).at(-1);
+    const fallback = direction === 1 ? track.scrollWidth : 0;
+    scrollTrackTo(track, nextStop ?? fallback);
+  };
+
+  const revealFocusedCard = (event: FocusEvent<HTMLAnchorElement>) => {
+    const link = event.currentTarget;
+    const track = trackRef.current;
+    const card = link.closest("li");
+    if (!(track && card && link.matches(":focus-visible"))) {
+      return;
+    }
+    const stops = getStops(track);
+    const cardStart = stops[Array.from(track.children).indexOf(card)];
+    const inset = Number.parseFloat(getComputedStyle(track).paddingLeft);
+    const visibleWidth = track.clientWidth - inset * 2;
+    const earliestStop = cardStart + card.offsetWidth - visibleWidth;
+    const from = targetRef.current ?? track.scrollLeft;
+    if (from > cardStart + EDGE_TOLERANCE) {
+      scrollTrackTo(track, cardStart);
+    } else if (from < earliestStop - EDGE_TOLERANCE) {
+      const stop = stops.find((value) => value >= earliestStop);
+      scrollTrackTo(track, Math.min(stop ?? cardStart, cardStart));
+    }
+  };
+
+  return (
+    <section className="overflow-hidden py-20">
+      <div className="px-6">
+        <div className="mx-auto flex max-w-(--breakpoint-xl) items-end justify-between gap-6">
+          <div>
+            <h2 className="text-balance font-medium text-4xl tracking-[-0.03em] md:text-5xl/[1.1]">
+              Small houses, far away
+            </h2>
+            <p className="mt-4 text-pretty text-lg text-muted-foreground md:mt-5 md:text-xl">
+              Stories from the quiet places our guests stayed this year.
+            </p>
+          </div>
+          <div className="hidden gap-2 sm:flex">
+            <Button
+              aria-label="Previous stories"
+              className="size-11 rounded-full aria-disabled:pointer-events-none aria-disabled:opacity-50"
+              disabled={edges.start}
+              focusableWhenDisabled
+              onClick={() => scrollByCard(-1)}
+              size="icon"
+              variant="secondary"
+            >
+              <ArrowLeft className="size-5" />
+            </Button>
+            <Button
+              aria-label="Next stories"
+              className="size-11 rounded-full aria-disabled:pointer-events-none aria-disabled:opacity-50"
+              disabled={edges.end}
+              focusableWhenDisabled
+              onClick={() => scrollByCard(1)}
+              size="icon"
+              variant="secondary"
+            >
+              <ArrowRight className="size-5" />
+            </Button>
+          </div>
         </div>
       </div>
-      <aside className="sticky top-8 w-full shrink-0 lg:max-w-sm">
-        <h3 className="font-medium text-xl tracking-tight">Categories</h3>
-        <div className="mt-4 grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-1">
-          {categories.map((category) => (
+      <ul
+        className="mt-9 flex snap-x snap-mandatory scroll-px-[max(1.5rem,calc((100%-80rem)/2))] gap-4 overflow-x-auto overscroll-x-contain px-[max(1.5rem,calc((100%-80rem)/2))] py-2 [scrollbar-width:none] motion-safe:scroll-smooth md:mt-13 md:gap-5"
+        onScroll={handleScroll}
+        ref={trackRef}
+      >
+        {stays.map(({ title, nights, image }, index) => (
+          <li
+            className="group relative aspect-3/4 w-[82%] max-w-92 shrink-0 snap-start overflow-hidden rounded-3xl bg-muted ring-ring ring-offset-4 ring-offset-background has-focus-visible:ring-2"
+            key={title}
+          >
+            <Image
+              alt=""
+              className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover:scale-[1.02]"
+              fill
+              loading={index < EAGER_PHOTO_COUNT ? "eager" : "lazy"}
+              sizes="(max-width: 640px) 82vw, 368px"
+              src={image}
+            />
             <div
-              className="flex items-center justify-between gap-2 rounded-lg bg-muted bg-opacity-15 p-3 ps-4 dark:bg-muted/70 dark:bg-opacity-25"
-              key={category.name}
-            >
-              <div className="flex items-center gap-3">
-                <category.icon className="h-5 w-5" />
-                <span className="font-medium">{category.name}</span>
-              </div>
-              <Badge className="rounded-full bg-foreground/7 px-1.5 text-foreground">
-                {category.totalPosts}
-              </Badge>
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-black/80 via-black/45 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-t from-black/40 to-black/10 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+            />
+            <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+              <h3 className="text-balance font-medium text-[1.375rem]/[1.2] tracking-[-0.02em] sm:text-2xl/[1.2]">
+                <Link
+                  className="outline-hidden after:absolute after:inset-0"
+                  href="#"
+                  onFocus={revealFocusedCard}
+                >
+                  {title}
+                </Link>
+              </h3>
+              <p className="mt-2 text-white/85">{nights}</p>
             </div>
-          ))}
-        </div>
-      </aside>
-    </div>
+            <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-black/10 ring-inset dark:ring-white/10" />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 };
 
