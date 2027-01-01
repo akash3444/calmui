@@ -338,7 +338,6 @@ export const blocks = [
     name: "footer-02",
     title: "Footer 02",
     description: "A simple footer block",
-    dependencies: ["lucide-react"],
     registryDependencies: ["separator"],
     files: [
       {
@@ -354,7 +353,6 @@ export const blocks = [
     name: "footer-03",
     title: "Footer 03",
     description: "A simple footer block",
-    dependencies: ["lucide-react"],
     registryDependencies: ["button", "input", "separator"],
     files: [
       {
@@ -370,7 +368,6 @@ export const blocks = [
     name: "footer-04",
     title: "Footer 04",
     description: "A simple footer block",
-    dependencies: ["lucide-react"],
     registryDependencies: ["button", "input", "separator"],
     files: [
       {
@@ -386,7 +383,6 @@ export const blocks = [
     name: "footer-05",
     title: "Footer 05",
     description: "A simple footer block",
-    dependencies: ["lucide-react"],
     registryDependencies: ["separator"],
     files: [
       {

@@ -67,11 +67,9 @@ const Team = () => {
                 width={1024}
               />
             </div>
-            <div className="absolute right-0 bottom-0 left-0 isolate overflow-hidden rounded-b-lg bg-linear-to-t from-foreground/90 via-foreground/80 p-4 pt-16">
-              <p className="font-medium text-background text-lg">
-                {member.name}
-              </p>
-              <p className="mt-0.5 font-medium text-background/75 text-sm">
+            <div className="absolute right-0 bottom-0 left-0 isolate overflow-hidden rounded-b-lg bg-linear-to-t from-neutral-950/90 via-neutral-950/80 p-4 pt-16">
+              <p className="font-medium text-lg text-white">{member.name}</p>
+              <p className="mt-0.5 font-medium text-sm text-white/75">
                 {member.role}
               </p>
             </div>

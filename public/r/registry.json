@@ -3764,9 +3764,6 @@
       "type": "registry:block",
       "title": "Footer 02",
       "description": "A simple footer block",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "separator"
       ],
@@ -3782,9 +3779,6 @@
       "type": "registry:block",
       "title": "Footer 03",
       "description": "A simple footer block",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "button",
         "input",
@@ -3802,9 +3796,6 @@
       "type": "registry:block",
       "title": "Footer 04",
       "description": "A simple footer block",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "button",
         "input",
@@ -3822,9 +3813,6 @@
       "type": "registry:block",
       "title": "Footer 05",
       "description": "A simple footer block",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "separator"
       ],
