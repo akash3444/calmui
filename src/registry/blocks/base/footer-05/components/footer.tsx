@@ -69,12 +69,13 @@ const Footer = () => {
   return (
     <footer className="border-t">
       <div className="mx-auto max-w-(--breakpoint-xl)">
-        <div className="flex flex-col items-center justify-start py-12">
+        <div className="flex flex-col items-center justify-start px-6 py-12">
           {/* Logo */}
           <svg
+            aria-label="Logoipsum"
             fill="none"
             height="32"
-            id="logo-7"
+            role="img"
             viewBox="0 0 124 32"
             width="124"
             xmlns="http://www.w3.org/2000/svg"
@@ -89,11 +90,11 @@ const Footer = () => {
             />
           </svg>
 
-          <ul className="mt-6 flex flex-wrap items-center gap-4">
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-4 pointer-coarse:gap-y-5">
             {footerLinks.map(({ title, href }) => (
               <li key={title}>
                 <Link
-                  className="text-muted-foreground hover:text-foreground"
+                  className="relative inline-block text-muted-foreground pointer-coarse:after:absolute pointer-coarse:after:-inset-x-2 pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:content-[''] hover:text-foreground"
                   href={href}
                 >
                   {title}
@@ -103,9 +104,9 @@ const Footer = () => {
           </ul>
         </div>
         <Separator />
-        <div className="flex flex-col-reverse items-center justify-between gap-x-2 gap-y-5 px-6 py-8 sm:flex-row xl:px-0">
+        <div className="flex flex-col-reverse items-center justify-between gap-x-2 gap-y-5 px-6 py-8 sm:flex-row min-[83rem]:px-0">
           {/* Copyright */}
-          <span className="text-muted-foreground">
+          <span className="text-balance text-center text-muted-foreground sm:text-left">
             &copy; {new Date().getFullYear()}{" "}
             <Link href="/" target="_blank">
               Calm UI
@@ -113,9 +114,15 @@ const Footer = () => {
             . All rights reserved.
           </span>
 
-          <div className="flex items-center gap-5 text-muted-foreground">
+          <div className="flex items-center gap-6">
             {socialLinks.map(({ name, href, icon }) => (
-              <Link href={href} key={name} target="_blank">
+              <Link
+                aria-label={`Calm UI on ${name}`}
+                className="relative text-muted-foreground after:absolute after:-inset-3 after:content-[''] hover:text-foreground"
+                href={href}
+                key={name}
+                target="_blank"
+              >
                 <svg
                   aria-hidden="true"
                   className="h-5 w-5"

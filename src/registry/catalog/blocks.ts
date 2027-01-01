@@ -2096,6 +2096,7 @@ export const blocks = [
     name: "footer-06",
     title: "Footer 06",
     description: "A simple footer block",
+    dependencies: ["lucide-react"],
     files: [
       {
         path: "components/footer.tsx",

@@ -182,15 +182,15 @@ const Footer = () => {
   return (
     <footer className="border-t">
       <div className="mx-auto max-w-(--breakpoint-xl)">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 px-6 py-12 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 xl:px-0">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 px-6 py-12 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 min-[83rem]:px-0">
           {footerSections.map(({ title, links }) => (
             <div key={title}>
               <h6 className="font-medium">{title}</h6>
-              <ul className="mt-6 space-y-4">
+              <ul className="mt-6 pointer-coarse:space-y-5 space-y-4">
                 {links.map(({ title, href }) => (
                   <li key={title}>
                     <Link
-                      className="text-muted-foreground hover:text-foreground"
+                      className="relative inline-block text-muted-foreground pointer-coarse:after:absolute pointer-coarse:after:-inset-x-2 pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:content-[''] hover:text-foreground"
                       href={href}
                     >
                       {title}
@@ -202,12 +202,13 @@ const Footer = () => {
           ))}
         </div>
         <Separator />
-        <div className="flex flex-col items-center justify-between gap-x-2 gap-y-4 px-6 py-8 sm:flex-row xl:px-0">
+        <div className="flex flex-col items-center justify-between gap-x-2 gap-y-4 px-6 py-8 sm:flex-row min-[83rem]:px-0">
           {/* Logo */}
           <svg
+            aria-label="Logoipsum"
             fill="none"
             height="32"
-            id="logo-7"
+            role="img"
             viewBox="0 0 124 32"
             width="124"
             xmlns="http://www.w3.org/2000/svg"
@@ -223,7 +224,7 @@ const Footer = () => {
           </svg>
 
           {/* Copyright */}
-          <span className="text-muted-foreground">
+          <span className="text-balance text-center text-muted-foreground sm:text-left">
             &copy; {new Date().getFullYear()}{" "}
             <Link href="/" target="_blank">
               Calm UI

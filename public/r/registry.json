@@ -5696,6 +5696,9 @@
       "type": "registry:block",
       "title": "Footer 06",
       "description": "A simple footer block",
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "src/registry/blocks/base/footer-06/components/footer.tsx",
